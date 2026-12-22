@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT))
 import summarize  # noqa: E402
 
 REPO_URL = "https://github.com/dvmarchuk/assemblyai-agent-bench"
+PAGE_URL = "https://marchuk.xyz/writing/assemblyai-agent-bench/"
 SETUP_TEXT = {
     "A": ("Nothing", "The agent gets only the task."),
     "B": ("Docs pin", "One line in CLAUDE.md: read AssemblyAI's agent instructions page first."),
@@ -120,6 +121,7 @@ def build(rows) -> str:
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AssemblyAI Agent Bench</title>
 <meta name="description" content="{html.escape(headline)}">
+<link rel="canonical" href="{PAGE_URL}">
 <style>{CSS}</style></head><body><main>
 <span class="tag">Independent project, not affiliated with AssemblyAI</span>
 <h1>{html.escape(headline)}</h1>
@@ -244,7 +246,7 @@ The notes file lists each one.</li>
 
 <footer>
 <p><a href="{repo}">Code, prompts, checks and every result row on GitHub</a></p>
-<p class="muted">Independent project, not affiliated with AssemblyAI. Built with Claude Code.</p>
+<p class="muted">Independent project, not affiliated with AssemblyAI. Built with Claude Code. <a href="https://marchuk.xyz/">marchuk.xyz</a></p>
 </footer>
 </main></body></html>
 """

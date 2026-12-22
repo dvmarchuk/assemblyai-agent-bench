@@ -44,7 +44,7 @@ What the runs showed:
 3. The patch in [`findings/skill.patch`](findings/skill.patch) (21 lines added, 8 removed) fixes that: 23 of 24 trials on the newest model, with no web lookup at all.
 4. Every summary trial hit an LLM Gateway access error before it found a model the account can call. See [finding 3](findings/03_llm_gateway_model_access.md).
 
-The full story of the run, with every grader bug I found and fixed, is in [`NOTES.md`](NOTES.md). The results page is built by `python3 tools/build_page.py` into `page/index.html`.
+The full story of the run, with every grader bug I found and fixed, is in [`NOTES.md`](NOTES.md). Results page: https://marchuk.xyz/writing/assemblyai-agent-bench/ (built by `python3 tools/build_page.py` into `page/index.html`).
 
 ## The tasks
 

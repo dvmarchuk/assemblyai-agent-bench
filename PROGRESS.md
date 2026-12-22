@@ -46,8 +46,8 @@ Goal: ship in about 7 days. If time runs short, cut to 4 tasks and 3 setups.
 - [x] 5.3 Compare D vs E. Done when: before and after numbers written in NOTES.md. (2026-12-22)
 
 ### Phase 6: Publish
-- [ ] 6.1 Write the headline: one real number and one finding. Done when: Dennis approves the sentence. (sentence drafted 2026-12-22 in `drafts/README.md`, waiting for Dennis to approve)
-- [ ] 6.2 Build the results page for marchuk.xyz: headline, results table, 3 failure examples, the skill fix before and after, method, limits, "independent" label. Done when: page renders and Dennis approves. (page built 2026-12-22 by `tools/build_page.py` into `page/index.html` and checked in a browser, waiting for Dennis to approve)
+- [x] 6.1 Write the headline: one real number and one finding. Done when: Dennis approves the sentence. (approved by Dennis 2026-12-22)
+- [x] 6.2 Build the results page for marchuk.xyz: headline, results table, 3 failure examples, the skill fix before and after, method, limits, "independent" label. Done when: page renders and Dennis approves. (approved by Dennis 2026-12-22)
 - [x] 6.3 Write the repo README (what, how to run, results link). Done when: README done. (2026-12-22)
 - [x] 6.4 Scrub: search the whole repo and runs for the key and any secrets. Done when: search finds nothing. (2026-12-22)
 - [ ] 6.5 [YOU] Deploy the page and make the repo public. Done when: both links open in a private browser window.
