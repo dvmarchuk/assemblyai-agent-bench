@@ -232,6 +232,7 @@ RULES = {
 }
 KEY_LITERAL = re.compile(r"""(api[_-]?key|authorization|ASSEMBLYAI_API_KEY)\s*[=:]\s*['"][0-9a-f]{32}['"]""", re.I)
 POLL_TARGET = re.compile(r"/v2/transcript/|transcript/\$\{|transcript/\{|transcript/\"\s*\+")
+SLEEP_NAME = re.compile(r"(?:time\.sleep|asyncio\.sleep|sleep)\(\s*([A-Za-z_]\w*)\s*\)")
 SLEEP_CALL = re.compile(r"(?:time\.sleep|asyncio\.sleep|sleep)\(\s*([0-9.]+)\s*\)|setTimeout\([^,]*,\s*([0-9.]+)\s*\)")
 
 
@@ -256,6 +257,14 @@ def _poll_findings(rel: str, text: str) -> list[dict]:
             sleeps.append(float(m.group(1)))
         elif m.group(2):
             sleeps.append(float(m.group(2)) / 1000)
+    # A sleep through a named constant, for example time.sleep(POLL_SECONDS) with POLL_SECONDS = 3.
+    for m in SLEEP_NAME.finditer(text):
+        value = re.search(rf"^\s*(?:const\s+|let\s+)?{re.escape(m.group(1))}\s*(?::\s*\w+\s*)?=\s*([0-9.]+)\s*;?\s*(?:#.*|//.*)?$",
+                          text, re.M)
+        if value:
+            sleeps.append(float(value.group(1)))
+        else:
+            sleeps.append(1.0)   # a sleep exists but its length is not a plain number: do not call it tight
     interval = re.search(r"setInterval\([^,]*,\s*([0-9.]+)\s*\)", text)
     if interval:
         sleeps.append(float(interval.group(1)) / 1000)

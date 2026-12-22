@@ -107,3 +107,29 @@ Sources:
 - LLM Gateway: all 24 T3 trials (A to D) got the 400 "account does not have access to this LLM Gateway model" at least once, 2 times on average. 20 ended on the gateway with `gemma-4-31b` (17) or `qwen3.5-4b-32k-fast` (3). 4 ended on Speech Understanding.
 - 4.6: there are no failed trials, so `findings/` holds the three most useful things the runs showed instead: `01_skill_gives_older_prerecorded_model.md`, `02_skill_gives_older_streaming_model.md`, `03_llm_gateway_model_access.md`. Each has the count, a short code snippet, and a command to check it.
 - Limit to state on the page: these four tasks are too easy to separate the setups on pass rate. A baseline agent with web access passes all of them.
+
+## Setup E and the D against E comparison (5.2, 5.3, 2026-12-22)
+
+- Setup E: 24 trials, $4.49 at list price. First verdicts: 23/24 passed.
+- Failure label:
+  - T3/E/3: **grader bug**. The program polls the transcript with `time.sleep(POLL_SECONDS)` and `POLL_SECONDS = 3`. The polling rule in `lib/grade.py` only read a plain number inside `sleep(...)`, so it said "polls with no sleep". The program is correct.
+- Fix: the rule now reads a named constant, and it does not call a sleep tight when it cannot read the length. Test added (it failed before the fix). `python3 runner.py --regrade T3/E/3` on the same saved files: pass. The T3 reference check still passes on the good solution and fails on the bad one.
+- Before and after, same tasks, same prompts, 24 trials each:
+
+| | D official skill (b28da86) | E patched skill |
+|---|---|---|
+| Passed | 24/24 | 24/24 |
+| Newest model, T1 (prompt asks for newest) | 6/6 | 6/6 |
+| Newest model, T2 | 0/6 | 6/6 |
+| Newest model, T3 | 0/6 | 5/6 |
+| Newest model, T4 (streaming, from code) | 1/6 | 6/6 |
+| Newest model, all | 7/24 (29%) | 23/24 (96%) |
+| Web lookups by the agent | 7 of 24 trials | 0 of 24 trials |
+| Avg time | 49 s | 49 s |
+| Avg cost | $0.18 | $0.19 |
+
+- The patch (21 lines added, 8 removed) moved the newest model from 7/24 to 23/24. Pass rate, time and cost did not change.
+- With the patched skill the agent made no web lookup in any trial, T1 included. In D, the 6 T1 agents had to go to the live docs to find the newest model. In E the skill already had it, and T1 took 20 seconds on average against 32 in D.
+- The one E trial on an older model is T3/E/5. The agent chose Speech Understanding summarization, read in the skill that this feature is documented for `universal-3-5-pro` and `universal-2`, and pinned `universal-3-5-pro` on purpose. It said so in its final message. T3/E/3 used the same feature with `assemblyai-stt-3-7` and the API returned a summary, so the feature works on the newest model. This is a gap in my patch: it does not touch the Speech Understanding part of the skill.
+- All 6 T3/E trials still hit the LLM Gateway access error first. 3 ended on the gateway and 3 on Speech Understanding. The patch does not address this, and it should not, because it may be a limit of this account only.
+- Full run total: 120 trials, 120 passed after 3 grader bugs were fixed (13 trials regraded for pass or fail, 11 for a recorded field), $18.70 at list price, about 2 hours of agent time.

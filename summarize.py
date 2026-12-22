@@ -70,14 +70,15 @@ def per_setup(rows: list[dict]) -> str:
                   "avg time", "avg cost"], out)
 
 
-def per_task(rows: list[dict]) -> str:
+def per_task(rows: list[dict], col: str = "passed") -> str:
+    """One row per task, one column per setup: how many trials have a 1 in the column."""
     setups = sorted({r["setup"] for r in rows})
     out = []
     for task in sorted({r["task"] for r in rows}):
         cells = [task]
         for s in setups:
             rs = [r for r in rows if r["task"] == task and r["setup"] == s]
-            cells.append(f"{int(sum(num(r, 'passed') for r in rs))}/{len(rs)}" if rs else "")
+            cells.append(f"{int(sum(num(r, col) for r in rs))}/{len(rs)}" if rs else "")
         out.append(cells)
     return table(["task"] + [SETUP_NAMES.get(s, s) for s in setups], out)
 
@@ -125,7 +126,11 @@ def main() -> int:
         return 1
     print(per_setup(rows))
     print()
+    print("Trials that passed the check:")
     print(per_task(rows))
+    print()
+    print("Trials that used the newest model:")
+    print(per_task(rows, "used_newest_model"))
     if a.failures:
         print()
         print(failures(rows))

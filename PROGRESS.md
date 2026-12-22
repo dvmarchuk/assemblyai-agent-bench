@@ -42,21 +42,21 @@ Goal: ship in about 7 days. If time runs short, cut to 4 tasks and 3 setups.
 
 ### Phase 5: Fix their skill
 - [x] 5.1 Copy the official skill to `setups/E_patched_skill/`; add STT-3.7, current SDK versions, and the 60 per minute polling limit. Keep the diff small. Done when: diff saved as `findings/skill.patch`. (2026-12-22)
-- [ ] 5.2 Run setup E. Done when: rows in.
-- [ ] 5.3 Compare D vs E. Done when: before and after numbers written in NOTES.md.
+- [x] 5.2 Run setup E. Done when: rows in. (2026-12-22)
+- [x] 5.3 Compare D vs E. Done when: before and after numbers written in NOTES.md. (2026-12-22)
 
 ### Phase 6: Publish
-- [ ] 6.1 Write the headline: one real number and one finding. Done when: Dennis approves the sentence.
-- [ ] 6.2 Build the results page for marchuk.xyz: headline, results table, 3 failure examples, the skill fix before and after, method, limits, "independent" label. Done when: page renders and Dennis approves.
-- [ ] 6.3 Write the repo README (what, how to run, results link). Done when: README done.
-- [ ] 6.4 Scrub: search the whole repo and runs for the key and any secrets. Done when: search finds nothing.
+- [ ] 6.1 Write the headline: one real number and one finding. Done when: Dennis approves the sentence. (sentence drafted 2026-12-22 in `drafts/README.md`, waiting for Dennis to approve)
+- [ ] 6.2 Build the results page for marchuk.xyz: headline, results table, 3 failure examples, the skill fix before and after, method, limits, "independent" label. Done when: page renders and Dennis approves. (page built 2026-12-22 by `tools/build_page.py` into `page/index.html` and checked in a browser, waiting for Dennis to approve)
+- [x] 6.3 Write the repo README (what, how to run, results link). Done when: README done. (2026-12-22)
+- [x] 6.4 Scrub: search the whole repo and runs for the key and any secrets. Done when: search finds nothing. (2026-12-22)
 - [ ] 6.5 [YOU] Deploy the page and make the repo public. Done when: both links open in a private browser window.
 - [ ] 6.6 [YOU] Rotate the AssemblyAI key. Done when: old key revoked.
 
 ### Phase 7: Get noticed
 - [ ] 7.1 [YOU] Check the LinkedIn Easy Apply answers (My Jobs, Applied). Done when: you know what was submitted.
-- [ ] 7.2 Draft the GitHub issue on `assemblyai-skill`: "Skill doesn't cover STT-3.7 (new default Nov 17)", with numbers, page link, offer to send the fix. [YOU] post it. Done when: issue is live.
-- [ ] 7.3 Draft an X post for the 81 day challenge, headline number first, tag @AssemblyAI. [YOU] post it. Done when: post is live.
-- [ ] 7.4 Draft outreach: Devon Malloy (Growth Lead, wrote their coding agents post), Clayton Frederick asking for an intro to Caitlin Johnson (Staff Engineer), Veronica Sanchez (Senior Recruiter). Each: "applied through LinkedIn", one link, one number, one question, under 300 characters. [YOU] send. Done when: sent.
+- [ ] 7.2 Draft the GitHub issue on `assemblyai-skill`: "Skill doesn't cover STT-3.7 (new default Nov 17)", with numbers, page link, offer to send the fix. [YOU] post it. Done when: issue is live. (draft ready in `drafts/README.md`)
+- [ ] 7.3 Draft an X post for the 81 day challenge, headline number first, tag @AssemblyAI. [YOU] post it. Done when: post is live. (draft ready in `drafts/README.md`)
+- [ ] 7.4 Draft outreach: Devon Malloy (Growth Lead, wrote their coding agents post), Clayton Frederick asking for an intro to Caitlin Johnson (Staff Engineer), Veronica Sanchez (Senior Recruiter). Each: "applied through LinkedIn", one link, one number, one question, under 300 characters. [YOU] send. Done when: sent. (drafts ready in `drafts/README.md`)
 - [ ] 7.5 Add a follow-up date one week out to the Job search ledger. Done when: row updated.
 - [ ] 7.6 (Optional) Build the gotcha guard Claude Code plugin from the static checks. Done when: built and added to the page, or skipped by choice.

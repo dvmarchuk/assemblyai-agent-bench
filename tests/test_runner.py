@@ -134,6 +134,12 @@ class Summary(unittest.TestCase):
         text = summarize.per_task(self.ROWS)
         self.assertIn("1/2", next(line for line in text.splitlines() if line.startswith("| T1")))
 
+    def test_per_task_grid_for_newest_model(self):
+        text = summarize.per_task(self.ROWS, "used_newest_model")
+        t1 = next(line for line in text.splitlines() if line.startswith("| T1"))
+        self.assertIn("1/2", t1)   # setup A
+        self.assertIn("0/1", t1)   # setup D
+
 
 if __name__ == "__main__":
     unittest.main()

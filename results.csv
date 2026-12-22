@@ -23,3 +23,99 @@ timestamp,task,setup,trial,passed,reasons,model_used,used_newest_model,claimed_s
 2026-12-22T17:18:26Z,T4,A,4,1,,assemblyai-stt-3-7-realtime (named in code),1,1,0,0,0,0,0,0,0,0.1216052,62.7,6,claude-sonnet-5-6,success,10,3149,93112,20196,runs/T4/A/4
 2026-12-22T17:21:44Z,T4,A,5,1,,assemblyai-stt-3-7-realtime (named in code),1,1,0,0,0,0,0,0,0,0.126591075,154.9,6,claude-sonnet-5-6,success,8,3682,75392,16350,runs/T4/A/5
 2026-12-22T17:24:18Z,T4,A,6,1,,assemblyai-stt-3-7-realtime (named in code),1,1,0,0,0,0,0,0,0,0.1613425,109.7,8,claude-sonnet-5-6,success,14,3783,164245,26765,runs/T4/A/6
+2026-12-22T17:28:10Z,T1,B,1,1,,assemblyai-stt-3-7,1,1,0,0,0,0,0,1,1,0.090299835,58.0,6,claude-sonnet-5-6,success,8,1734,70855,13091,runs/T1/B/1
+2026-12-22T17:28:42Z,T1,B,2,1,,assemblyai-stt-3-7,1,1,0,0,0,0,0,1,1,0.1509221,20.1,5,claude-sonnet-5-6,success,8,1711,86121,31296,runs/T1/B/2
+2026-12-22T17:29:15Z,T1,B,3,1,,assemblyai-stt-3-7,1,1,0,0,0,0,0,1,1,0.121238,22.0,6,claude-sonnet-5-6,success,10,1978,106020,22709,runs/T1/B/3
+2026-12-22T17:29:52Z,T1,B,4,1,,assemblyai-stt-3-7,1,1,0,0,0,0,0,1,1,0.18278490000000003,25.7,6,claude-sonnet-5-6,success,12,1915,151789,37108,runs/T1/B/4
+2026-12-22T17:30:41Z,T1,B,5,1,,assemblyai-stt-3-7,1,1,0,0,0,0,0,1,1,0.072423795,34.4,5,claude-sonnet-5-6,success,8,1477,68028,11655,runs/T1/B/5
+2026-12-22T17:31:40Z,T1,B,6,1,,assemblyai-stt-3-7,1,1,0,0,0,0,0,1,1,0.07899496500000001,44.3,5,claude-sonnet-5-6,success,6,1457,48444,12239,runs/T1/B/6
+2026-12-22T17:32:25Z,T2,B,1,1,,assemblyai-stt-3-7,1,1,0,0,0,0,0,1,2,0.1695933,32.3,6,claude-sonnet-5-6,success,10,2680,127053,32517,runs/T2/B/1
+2026-12-22T17:33:22Z,T2,B,2,1,,assemblyai-stt-3-7,1,1,0,0,0,0,0,1,2,0.1489613,42.1,9,claude-sonnet-5-6,success,16,3585,183873,23673,runs/T2/B/2
+2026-12-22T17:34:14Z,T2,B,3,1,,assemblyai-stt-3-7,1,1,0,0,0,0,0,1,1,0.09558665,42.1,7,claude-sonnet-5-6,success,10,2713,92909,13691,runs/T2/B/3
+2026-12-22T17:35:11Z,T2,B,4,1,,assemblyai-stt-3-7,1,1,0,0,0,0,0,1,2,0.09893722500000002,45.4,7,claude-sonnet-5-6,success,10,3012,90776,13948,runs/T2/B/4
+2026-12-22T17:36:01Z,T2,B,5,1,,assemblyai-stt-3-7,1,1,0,0,0,0,0,1,1,0.096198965,39.5,7,claude-sonnet-5-6,success,10,2753,92038,13918,runs/T2/B/5
+2026-12-22T17:36:48Z,T2,B,6,1,,assemblyai-stt-3-7,1,1,0,0,0,0,0,1,2,0.18501610000000002,36.2,8,claude-sonnet-5-6,success,14,3291,187221,33339,runs/T2/B/6
+2026-12-22T17:38:14Z,T3,B,1,1,,assemblyai-stt-3-7,1,1,0,0,0,0,0,1,2,0.21195419999999995,74.3,9,claude-sonnet-5-6,success,18,3136,303302,37557,runs/T3/B/1
+2026-12-22T17:39:34Z,T3,B,2,1,,assemblyai-stt-3-7,1,1,0,0,0,0,0,1,2,0.21170940000000002,68.0,8,claude-sonnet-5-6,success,16,3056,264974,38655,runs/T3/B/2
+2026-12-22T17:41:28Z,T3,B,3,1,,assemblyai-stt-3-7,1,1,0,0,0,0,0,1,2,0.14281997999999999,101.7,8,claude-sonnet-5-6,success,14,2930,155053,20989,runs/T3/B/3
+2026-12-22T17:43:15Z,T3,B,4,1,,assemblyai-stt-3-7,1,1,0,0,0,0,0,1,2,0.132671785,90.7,8,claude-sonnet-5-6,success,12,3022,128752,21125,runs/T3/B/4
+2026-12-22T17:44:59Z,T3,B,5,1,,assemblyai-stt-3-7,1,1,0,0,0,0,0,1,2,0.2219612,91.6,11,claude-sonnet-5-6,success,22,4164,363572,35980,runs/T3/B/5
+2026-12-22T17:46:20Z,T3,B,6,1,,assemblyai-stt-3-7,1,1,0,0,0,0,0,1,2,0.14312376499999996,68.5,9,claude-sonnet-5-6,success,14,3666,151888,21436,runs/T3/B/6
+2026-12-22T18:57:41Z,T4,B,1,1,,assemblyai-stt-3-7-realtime (named in code),1,1,0,0,0,0,0,1,0,0.13273606999999998,106.0,6,claude-sonnet-5-6,success,8,3184,78221,20061,runs/T4/B/1
+2026-12-22T18:58:24Z,T4,B,2,1,,assemblyai-stt-3-7-realtime (named in code),1,1,0,0,0,0,0,1,0,0.16093220000000003,68.6,8,claude-sonnet-5-6,success,12,3454,139922,28094,runs/T4/B/2
+2026-12-22T17:52:37Z,T4,B,3,1,,assemblyai-stt-3-7-realtime (named in code),1,1,0,0,0,0,0,1,0,0.1787971,70.0,7,claude-sonnet-5-6,success,14,3866,158531,31064,runs/T4/B/3
+2026-12-22T18:59:07Z,T4,B,4,1,,assemblyai-stt-3-7-realtime (named in code),1,1,0,0,0,0,0,1,0,0.14424772,93.2,7,claude-sonnet-5-6,success,8,3548,80330,22959,runs/T4/B/4
+2026-12-22T18:59:51Z,T4,B,5,1,,assemblyai-stt-3-7-realtime (named in code),1,1,0,0,0,0,0,1,0,0.143323065,129.3,8,claude-sonnet-5-6,success,12,3745,132174,21302,runs/T4/B/5
+2026-12-22T19:00:33Z,T4,B,6,1,,assemblyai-stt-3-7-realtime (named in code),1,1,0,0,0,0,0,1,0,0.12992373999999998,91.2,6,claude-sonnet-5-6,success,8,3639,75968,19594,runs/T4/B/6
+2026-12-22T18:00:36Z,T1,C,1,1,,assemblyai-stt-3-7,1,1,0,0,0,1,1,0,1,0.10370090000000001,21.2,6,claude-sonnet-5-6,success,8,1682,76129,19813,runs/T1/C/1
+2026-12-22T18:01:13Z,T1,C,2,1,,assemblyai-stt-3-7,1,1,0,0,0,1,1,0,1,0.10531750000000001,22.0,7,claude-sonnet-5-6,success,8,1644,76895,20293,runs/T1/C/2
+2026-12-22T18:01:46Z,T1,C,3,1,,assemblyai-stt-3-7,1,1,0,0,0,1,1,0,1,0.1334144,21.4,9,claude-sonnet-5-6,success,10,1811,114484,25959,runs/T1/C/3
+2026-12-22T18:02:24Z,T1,C,4,1,,assemblyai-stt-3-7,1,1,0,0,0,1,1,0,1,0.1116578,25.5,8,claude-sonnet-5-6,success,10,1919,103758,20518,runs/T1/C/4
+2026-12-22T18:03:03Z,T1,C,5,1,,assemblyai-stt-3-7,1,1,0,0,0,1,1,0,1,0.11180380000000001,26.8,7,claude-sonnet-5-6,success,10,1957,106338,20395,runs/T1/C/5
+2026-12-22T18:03:41Z,T1,C,6,1,,assemblyai-stt-3-7,1,1,0,0,0,1,1,0,1,0.12749980000000002,22.4,7,claude-sonnet-5-6,success,8,1595,82218,25828,runs/T1/C/6
+2026-12-22T18:04:29Z,T2,C,1,1,,assemblyai-stt-3-7,1,1,0,0,0,1,1,0,2,0.1410313,35.3,9,claude-sonnet-5-6,success,12,3212,139833,23726,runs/T2/C/1
+2026-12-22T18:05:13Z,T2,C,2,1,,assemblyai-stt-3-7,1,1,0,0,0,1,1,0,2,0.1374056,32.2,8,claude-sonnet-5-6,success,10,2653,124316,24606,runs/T2/C/2
+2026-12-22T18:06:02Z,T2,C,3,1,,assemblyai-stt-3-7,1,1,0,0,0,1,1,0,2,0.1658118,36.0,9,claude-sonnet-5-6,success,12,3282,157318,29309,runs/T2/C/3
+2026-12-22T18:06:57Z,T2,C,4,1,,assemblyai-stt-3-7,1,1,0,0,0,1,1,0,2,0.1864302,42.7,12,claude-sonnet-5-6,success,18,4208,256262,29672,runs/T2/C/4
+2026-12-22T18:07:43Z,T2,C,5,1,,assemblyai-stt-3-7,1,1,0,0,0,1,1,0,1,0.13987599999999997,33.1,9,claude-sonnet-5-6,success,12,2774,143920,24430,runs/T2/C/5
+2026-12-22T18:08:26Z,T2,C,6,1,,assemblyai-stt-3-7,1,1,0,0,0,1,1,0,2,0.1564517,32.1,9,claude-sonnet-5-6,success,12,2795,153057,28293,runs/T2/C/6
+2026-12-22T18:09:53Z,T3,C,1,1,,assemblyai-stt-3-7,1,1,0,0,0,1,1,0,3,0.20857310000000004,73.8,17,claude-sonnet-5-6,success,24,5325,325151,30690,runs/T3/C/1
+2026-12-22T18:11:31Z,T3,C,2,1,,assemblyai-stt-3-7,1,1,0,0,0,1,1,0,2,0.16520800000000002,78.9,12,claude-sonnet-5-6,success,22,3954,276880,24484,runs/T3/C/2
+2026-12-22T18:12:39Z,T3,C,3,1,,assemblyai-stt-3-7,1,1,0,0,0,1,1,0,2,0.1577025,54.2,13,claude-sonnet-5-6,success,20,3844,241945,23757,runs/T3/C/3
+2026-12-22T18:13:40Z,T3,C,4,1,,assemblyai-stt-3-7,1,1,0,0,0,1,1,0,2,0.1444391,44.6,11,claude-sonnet-5-6,success,18,3422,213831,22200,runs/T3/C/4
+2026-12-22T18:15:11Z,T3,C,5,1,,assemblyai-stt-3-7,1,1,0,0,0,1,1,0,2,0.1485284,78.0,10,claude-sonnet-5-6,success,16,3430,178884,24077,runs/T3/C/5
+2026-12-22T18:16:10Z,T3,C,6,1,,assemblyai-stt-3-7,1,1,0,0,0,1,1,0,2,0.1744251,46.4,12,claude-sonnet-5-6,success,18,3156,260571,29193,runs/T3/C/6
+2026-12-22T18:18:02Z,T4,C,1,1,,assemblyai-stt-3-7-realtime (named in code),1,1,0,0,0,1,1,0,0,0.1650185,67.3,10,claude-sonnet-5-6,success,14,3794,161505,27725,runs/T4/C/1
+2026-12-22T18:19:58Z,T4,C,2,1,,assemblyai-stt-3-7-realtime (named in code),1,1,0,0,0,1,1,0,0,0.16372699999999998,71.4,11,claude-sonnet-5-6,success,14,4146,175750,26166,runs/T4/C/2
+2026-12-22T18:21:51Z,T4,C,3,1,,assemblyai-stt-3-7-realtime (named in code),1,1,0,0,0,1,1,0,0,0.13664,68.4,10,claude-sonnet-5-6,success,12,3512,122200,22319,runs/T4/C/3
+2026-12-22T18:24:18Z,T4,C,4,1,,assemblyai-stt-3-7-realtime (named in code),1,1,0,0,0,1,1,0,0,0.20757730000000002,103.6,10,claude-sonnet-5-6,success,14,3513,216633,37689,runs/T4/C/4
+2026-12-22T18:26:07Z,T4,C,5,1,,assemblyai-stt-3-7-realtime (named in code),1,1,0,0,0,1,1,0,0,0.12560649999999998,64.0,7,claude-sonnet-5-6,success,10,3243,102445,20728,runs/T4/C/5
+2026-12-22T18:27:57Z,T4,C,6,1,,assemblyai-stt-3-7-realtime (named in code),1,1,0,0,0,1,1,0,0,0.1456323,65.7,9,claude-sonnet-5-6,success,12,3290,125323,25044,runs/T4/C/6
+2026-12-22T18:28:48Z,T1,D,1,1,,assemblyai-stt-3-7,1,1,0,1,1,0,0,0,1,0.16376174,40.3,7,claude-sonnet-5-6,success,8,2077,104819,31138,runs/T1/D/1
+2026-12-22T18:29:25Z,T1,D,2,1,,assemblyai-stt-3-7,1,1,0,1,1,0,0,0,1,0.19055700000000003,24.7,7,claude-sonnet-5-6,success,10,2154,153330,38416,runs/T1/D/2
+2026-12-22T18:30:00Z,T1,D,3,1,,assemblyai-stt-3-7,1,1,0,1,1,0,0,0,1,0.1796242,23.6,6,claude-sonnet-5-6,success,10,2008,148642,36165,runs/T1/D/3
+2026-12-22T18:30:39Z,T1,D,4,1,,assemblyai-stt-3-7,1,1,0,1,1,0,0,0,1,0.1653686,27.0,8,claude-sonnet-5-6,success,10,2022,146046,32631,runs/T1/D/4
+2026-12-22T18:31:40Z,T1,D,5,1,,assemblyai-stt-3-7,1,1,0,1,1,0,0,0,1,0.16437437000000002,50.5,6,claude-sonnet-5-6,success,8,1779,105576,31331,runs/T1/D/5
+2026-12-22T18:32:20Z,T1,D,6,1,,assemblyai-stt-3-7,1,1,0,1,1,0,0,0,1,0.18655989999999997,25.3,8,claude-sonnet-5-6,success,10,2256,151839,37199,runs/T1/D/6
+2026-12-22T18:32:57Z,T2,D,1,1,,universal-3-5-pro,0,1,0,1,1,0,0,0,1,0.1493667,22.0,7,claude-sonnet-5-6,success,8,1940,104147,29884,runs/T2/D/1
+2026-12-22T18:33:41Z,T2,D,2,1,,universal-3-5-pro,0,1,0,1,1,0,0,0,2,0.152793,33.6,7,claude-sonnet-5-6,success,8,2068,104530,30411,runs/T2/D/2
+2026-12-22T18:34:32Z,T2,D,3,1,,universal-3-5-pro,0,1,0,1,1,0,0,0,2,0.1713016,36.6,8,claude-sonnet-5-6,success,10,3003,143756,31719,runs/T2/D/3
+2026-12-22T18:35:17Z,T2,D,4,1,,universal-3-5-pro,0,1,0,1,1,0,0,0,2,0.15511220000000003,30.7,7,claude-sonnet-5-6,success,8,2242,104442,30558,runs/T2/D/4
+2026-12-22T18:35:56Z,T2,D,5,1,,universal-3-5-pro,0,1,0,1,1,0,0,0,2,0.1580359,28.4,8,claude-sonnet-5-6,success,10,2224,143159,30365,runs/T2/D/5
+2026-12-22T18:36:43Z,T2,D,6,1,,universal-3-5-pro,0,1,0,1,1,0,0,0,2,0.16109579999999998,32.4,8,claude-sonnet-5-6,success,10,2382,143038,30738,runs/T2/D/6
+2026-12-22T18:38:12Z,T3,D,1,1,,universal-3-5-pro,0,1,0,1,1,0,0,0,2,0.2053285,73.4,11,claude-sonnet-5-6,success,14,3080,238605,37660,runs/T3/D/1
+2026-12-22T18:39:23Z,T3,D,2,1,,universal-3-5-pro,0,1,0,1,1,0,0,0,3,0.21479289999999998,56.6,11,claude-sonnet-5-6,success,16,3775,279069,37276,runs/T3/D/2
+2026-12-22T18:40:37Z,T3,D,3,1,,universal-3-5-pro,0,1,0,1,1,0,0,0,3,0.1929325,56.4,9,claude-sonnet-5-6,success,14,3368,230845,34035,runs/T3/D/3
+2026-12-22T18:41:40Z,T3,D,4,1,,universal-3-5-pro,0,1,0,1,1,0,0,0,2,0.20264670000000004,47.9,10,claude-sonnet-5-6,success,14,3116,241187,36835,runs/T3/D/4
+2026-12-22T18:43:01Z,T3,D,5,1,,universal-3-5-pro,0,1,0,1,1,0,0,0,4,0.21183890000000002,66.6,10,claude-sonnet-5-6,success,16,3929,276169,36225,runs/T3/D/5
+2026-12-22T18:43:59Z,T3,D,6,1,,universal-3-5-pro,0,1,0,1,1,0,0,0,2,0.18561760000000002,41.7,9,claude-sonnet-5-6,success,14,2570,233936,34124,runs/T3/D/6
+2026-12-22T19:01:14Z,T4,D,1,1,,universal-3-6-pro (named in code),0,1,0,1,1,0,0,0,0,0.1969768,58.7,7,claude-sonnet-5-6,success,8,3056,111088,38823,runs/T4/D/1
+2026-12-22T19:01:57Z,T4,D,2,1,,assemblyai-stt-3-7-realtime (named in code),1,1,0,1,1,0,0,0,0,0.2596684,71.4,13,claude-sonnet-5-6,success,18,4528,334324,45230,runs/T4/D/2
+2026-12-22T19:02:40Z,T4,D,3,1,,universal-3-6-pro (named in code),0,1,0,1,1,0,0,0,0,0.1980963,99.7,8,claude-sonnet-5-6,success,10,3221,157063,37540,runs/T4/D/3
+2026-12-22T19:03:22Z,T4,D,4,1,,universal-3-6-pro (named in code),0,1,0,1,1,0,0,0,0,0.18976920000000003,60.7,7,claude-sonnet-5-6,success,8,2892,110492,37446,runs/T4/D/4
+2026-12-22T19:04:05Z,T4,D,5,1,,universal-3-6-pro (named in code),0,1,0,1,1,0,0,0,0,0.1918156,101.9,8,claude-sonnet-5-6,success,10,3164,154316,36181,runs/T4/D/5
+2026-12-22T19:04:47Z,T4,D,6,1,,universal-3-6-pro (named in code),0,1,0,1,1,0,0,0,0,0.1776028,57.6,8,claude-sonnet-5-6,success,8,2859,107008,34574,runs/T4/D/6
+2026-12-22T19:05:30Z,T1,E,1,1,,assemblyai-stt-3-7,1,1,0,1,1,0,0,0,1,0.1409238,17.7,5,claude-sonnet-5-6,success,6,1374,66478,30131,runs/T1/E/1
+2026-12-22T19:05:59Z,T1,E,2,1,,assemblyai-stt-3-7,1,1,0,1,1,0,0,0,1,0.1432136,17.5,6,claude-sonnet-5-6,success,6,1503,66396,30383,runs/T1/E/2
+2026-12-22T19:06:27Z,T1,E,3,1,,assemblyai-stt-3-7,1,1,0,1,1,0,0,0,1,0.1423344,17.3,6,claude-sonnet-5-6,success,6,1451,66404,30293,runs/T1/E/3
+2026-12-22T19:06:56Z,T1,E,4,1,,assemblyai-stt-3-7,1,1,0,1,1,0,0,0,1,0.1463477,18.3,6,claude-sonnet-5-6,success,8,1470,105077,30281,runs/T1/E/4
+2026-12-22T19:07:36Z,T1,E,5,1,,assemblyai-stt-3-7,1,1,0,1,1,0,0,0,2,0.15957,29.4,7,claude-sonnet-5-6,success,10,1943,145480,31393,runs/T1/E/5
+2026-12-22T19:08:06Z,T1,E,6,1,,assemblyai-stt-3-7,1,1,0,1,1,0,0,0,1,0.1445668,18.8,6,claude-sonnet-5-6,success,6,1603,66408,30471,runs/T1/E/6
+2026-12-22T19:08:49Z,T2,E,1,1,,assemblyai-stt-3-7,1,1,0,1,1,0,0,0,2,0.1736763,32.4,9,claude-sonnet-5-6,success,12,2651,186743,32117,runs/T2/E/1
+2026-12-22T19:09:36Z,T2,E,2,1,,assemblyai-stt-3-7,1,1,0,1,1,0,0,0,2,0.1662525,36.5,8,claude-sonnet-5-6,success,10,2484,146325,31690,runs/T2/E/2
+2026-12-22T19:10:17Z,T2,E,3,1,,assemblyai-stt-3-7,1,1,0,1,1,0,0,0,2,0.1671742,29.5,8,claude-sonnet-5-6,success,10,2526,146182,31819,runs/T2/E/3
+2026-12-22T19:10:53Z,T2,E,4,1,,assemblyai-stt-3-7,1,1,0,1,1,0,0,0,1,0.16281069999999997,25.3,8,claude-sonnet-5-6,success,10,2232,145627,31477,runs/T2/E/4
+2026-12-22T19:11:42Z,T2,E,5,1,,assemblyai-stt-3-7,1,1,0,1,1,0,0,0,2,0.1845282,34.5,9,claude-sonnet-5-6,success,12,3263,187822,33273,runs/T2/E/5
+2026-12-22T19:12:25Z,T2,E,6,1,,assemblyai-stt-3-7,1,1,0,1,1,0,0,0,2,0.1671203,32.2,8,claude-sonnet-5-6,success,10,2475,146863,31916,runs/T2/E/6
+2026-12-22T19:13:17Z,T3,E,1,1,,assemblyai-stt-3-7,1,1,0,1,1,0,0,0,3,0.191439,39.9,9,claude-sonnet-5-6,success,12,2895,194930,35743,runs/T3/E/1
+2026-12-22T19:14:12Z,T3,E,2,1,,assemblyai-stt-3-7,1,1,0,1,1,0,0,0,2,0.1977719,41.5,9,claude-sonnet-5-6,success,14,2967,239379,36034,runs/T3/E/2
+2026-12-22T19:33:32Z,T3,E,3,1,,assemblyai-stt-3-7,1,1,0,1,1,0,0,0,4,0.23234180000000004,65.3,12,claude-sonnet-5-6,success,16,4784,286658,38951,runs/T3/E/3
+2026-12-22T19:18:49Z,T3,E,4,1,,assemblyai-stt-3-7,1,1,0,1,1,0,0,0,7,0.24225810000000003,185.9,14,claude-sonnet-5-6,success,22,4713,420281,38264,runs/T3/E/4
+2026-12-22T19:20:09Z,T3,E,5,1,,universal-3-5-pro,0,1,0,1,1,0,0,0,4,0.22188940000000001,65.6,11,claude-sonnet-5-6,success,16,3979,284194,38412,runs/T3/E/5
+2026-12-22T19:21:26Z,T3,E,6,1,,assemblyai-stt-3-7,1,1,0,1,1,0,0,0,4,0.2159481,62.5,10,claude-sonnet-5-6,success,16,3890,282721,37186,runs/T3/E/6
+2026-12-22T19:23:13Z,T4,E,1,1,,assemblyai-stt-3-7-realtime (named in code),1,1,0,1,1,0,0,0,0,0.2324245,63.9,10,claude-sonnet-5-6,success,12,3509,214065,43976,runs/T4/E/1
+2026-12-22T19:24:59Z,T4,E,2,1,,assemblyai-stt-3-7-realtime (named in code),1,1,0,1,1,0,0,0,0,0.23346280000000003,61.9,9,claude-sonnet-5-6,success,12,3045,214848,45376,runs/T4/E/2
+2026-12-22T19:26:44Z,T4,E,3,1,,assemblyai-stt-3-7-realtime (named in code),1,1,0,1,1,0,0,0,0,0.1924169,61.0,8,claude-sonnet-5-6,success,10,2963,151309,36909,runs/T4/E/3
+2026-12-22T19:28:28Z,T4,E,4,1,,assemblyai-stt-3-7-realtime (named in code),1,1,0,1,1,0,0,0,0,0.1811478,60.3,7,claude-sonnet-5-6,success,8,3018,109238,35007,runs/T4/E/4
+2026-12-22T19:30:13Z,T4,E,5,1,,assemblyai-stt-3-7-realtime (named in code),1,1,0,1,1,0,0,0,0,0.2244664,61.2,8,claude-sonnet-5-6,success,10,3167,165844,44048,runs/T4/E/5
+2026-12-22T19:32:42Z,T4,E,6,1,,assemblyai-stt-3-7-realtime (named in code),1,1,0,1,1,0,0,0,0,0.2265878,105.7,10,claude-sonnet-5-6,success,14,3936,251958,40501,runs/T4/E/6

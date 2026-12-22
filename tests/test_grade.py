@@ -71,6 +71,13 @@ class StaticScan(unittest.TestCase):
         js = "while (true) { const r = await fetch(`https://api.assemblyai.com/v2/transcript/${id}`); await new Promise(r => setTimeout(r, 200)); }"
         self.assertIn("tight_polling", {f["rule"] for f in self.scan({"poll.js": js})})
 
+    def test_polling_sleep_through_a_named_constant(self):
+        slow = ("import time, requests\nPOLL_SECONDS = 3\nwhile True:\n"
+                "    r = requests.get(f'https://api.assemblyai.com/v2/transcript/{tid}')\n    time.sleep(POLL_SECONDS)\n")
+        self.assertNotIn("tight_polling", {f["rule"] for f in self.scan({"poll.py": slow})})
+        fast = slow.replace("POLL_SECONDS = 3", "POLL_SECONDS = 0.2")
+        self.assertIn("tight_polling", {f["rule"] for f in self.scan({"poll.py": fast})})
+
     def test_old_async_model_is_warning_only(self):
         findings = self.scan({"t.py": 'cfg = {"speech_models": ["universal-3-5-pro"]}'})
         self.assertEqual([(f["rule"], f["severity"]) for f in findings], [("pinned_old_async_model", "warn")])
