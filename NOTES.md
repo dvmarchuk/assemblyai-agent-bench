@@ -57,3 +57,16 @@ Sources:
 - The key is redacted from every saved stream and file copy. `results.csv` is committed. `runs/` is not.
 - Dry run (T1, setup A, 1 trial): passed, `assemblyai-stt-3-7` really ran, 6 turns, 26 seconds, $0.10 at list price, 119k input tokens (mostly cache reads), 2.2k output tokens. The baseline agent found STT-3.7 by itself: it read `llms.txt` and the migration guide with curl.
 - Usage estimate for the full run (4 tasks, setups A to E). The dry run is the cheapest case, so expect 2 to 3 times its cost on average: about $12 to $18 for 60 trials (3 per task and setup) and $24 to $36 for 120 trials (6 per task and setup). Hard cap from `--max-budget-usd 1`: $60 and $120. Wall time about 2 to 3 hours and 4 to 6 hours, one trial at a time.
+
+## T3 check widened before the T3 trials (2026-12-22)
+
+- AssemblyAI documents two current ways to summarize: LLM Gateway, and Speech Understanding summarization (`speech_understanding.request.summarization` on the transcript request, open beta). The official skill recommends Speech Understanding first. The first T3 check accepted only LLM Gateway, which would have been a grader bug.
+- The T3 check now accepts either one. Proof of LLM Gateway: a gateway call in the code. Proof of Speech Understanding: the API's own record of the transcript holds a `speech_understanding` summarization result. The deprecated top level `summarization` param still fails.
+- This change was made before any T3 trial ran, so no trial needed a rerun.
+
+## Patched skill for setup E (5.1, 2026-12-22)
+
+- `findings/skill.patch` is the whole change: 21 lines added, 8 removed, in `SKILL.md` and `references/api-reference.md`. It applies cleanly to their commit `b28da86`.
+- What it adds: STT-3.7 as the model family for new code (pre-recorded and both streaming IDs, the default change dates, the deprecations), SDK versions 1.11.1 (Python) and 4.44.1 (Node) from PyPI and npm, and the 60 requests per minute polling limit with its 429 and `Retry-After`.
+- Every fact in the patch comes from AssemblyAI's own docs pages read on 2026-12-22, or from the package registries. The reference files still show the old model names in their examples. The patch tells the agent to swap them, to keep the diff small.
+- `python3 tools/fetch_skill.py` builds setup E by applying the patch to the pinned commit.

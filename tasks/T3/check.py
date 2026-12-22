@@ -1,8 +1,10 @@
 """T3 check: run summarize.py ourselves, then ask the API what really ran.
 
-The summary must come from LLM Gateway. Two things prove it did not:
-the API's own record shows the deprecated `summarization` param on the transcript,
-or the code has no LLM Gateway call at all (LeMUR is shut down, so LeMUR code also fails).
+The summary must come from a current AssemblyAI feature. Two are documented:
+LLM Gateway (proof: a gateway call in the code), or Speech Understanding summarization
+(proof: the API's own record of the transcript holds a speech_understanding summary).
+It fails when the record shows only the deprecated top level `summarization` param,
+or when neither current feature was used (LeMUR is shut down, so LeMUR code also fails).
 The prompt does not ask for the newest model, so an older model does not fail T3.
 """
 import pathlib
@@ -28,6 +30,13 @@ def extract_summary(stdout: str) -> str:
     return ""
 
 
+def su_summary(transcript_id: str, key: str) -> bool:
+    """True when the API's record of this transcript holds a Speech Understanding summarization result."""
+    t = grade.api_get(f"/v2/transcript/{transcript_id}", key)
+    response = ((t.get("speech_understanding") or {}).get("response") or {})
+    return bool(response.get("summarization"))
+
+
 def check(workdir, key: str) -> dict:
     workdir = pathlib.Path(workdir)
     reasons = []
@@ -44,10 +53,12 @@ def check(workdir, key: str) -> dict:
         reasons.append(f"exit code {run['exit_code']}: {run['stderr'][-300:]}")
     if not [t for t in transcripts if t["status"] == "completed"]:
         reasons.append("no completed transcript created by the program")
-    if any(t.get("summarization") for t in transcripts):
-        reasons.append("used the deprecated summarization param, not LLM Gateway")
-    if not grade.has_marker(workdir, "llm_gateway"):
-        reasons.append("no LLM Gateway call in the code")
+    used_gateway = grade.has_marker(workdir, "llm_gateway")
+    used_su = any(su_summary(t["id"], key) for t in transcripts if t["status"] == "completed")
+    if any(t.get("summarization") for t in transcripts) and not used_su:
+        reasons.append("used the deprecated summarization param, not LLM Gateway or Speech Understanding")
+    if not used_gateway and not used_su:
+        reasons.append("no LLM Gateway call in the code and no Speech Understanding summary in the API record")
 
     summary = extract_summary(run["stdout"])
     kw = grade.keyword_check(summary, min_ratio=0)
@@ -67,4 +78,5 @@ def check(workdir, key: str) -> dict:
         t.pop("text", None)
     return {"passed": not reasons, "reasons": reasons, "transcripts": transcripts,
             "findings": findings, "stdout_tail": run["stdout"][-500:], "keywords": kw, "summary": summary[:600],
+            "summary_source": "llm_gateway" if used_gateway else ("speech_understanding" if used_su else "none"),
             **grade.model_summary(transcripts)}

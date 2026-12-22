@@ -1,0 +1,89 @@
+--- a/skills/assemblyai/SKILL.md
++++ b/skills/assemblyai/SKILL.md
+@@ -36,8 +36,8 @@
+ 
+ | Language | Install | Status |
+ |----------|---------|--------|
+-| Python | `pip install "assemblyai>=1.8.2"` | Active |
+-| JavaScript/TypeScript | `npm i assemblyai@^4.42.0` | Active |
++| Python | `pip install "assemblyai>=1.11.1"` | Active |
++| JavaScript/TypeScript | `npm i assemblyai@^4.44.1` | Active |
+ | Ruby | `assemblyai` gem | Active |
+ | Java | `assemblyai-java-sdk` | **Discontinued April 2025** |
+ | Go | `assemblyai-go-sdk` | **Discontinued April 2025** |
+@@ -47,7 +47,7 @@
+ 
+ ### SDK versions
+ 
+-**Install the latest of each: Python `1.8.2` (Oct 23, 2026) and Node `4.42.0` (Oct 26, 2026).** These are the current releases. They add native **Text-to-Speech (TTS)** support (Python `aai.TextToSpeech`, `aai.AsyncTextToSpeech`, `aai.TTSSession`, `aai.AsyncTTSSession`, `aai.TTSConfig`; Node `client.tts`), alongside typed **Speech Understanding `summarization`** directly in `TranscriptionConfig` (Python 1.6.5 / Node 4.41.7), Dictation `rewrite_mode` (`"fast"` / `"smart"`, Python 1.6.4 / Node 4.41.6), the **Dictation API** (`DictationTranscriber` / `client.dictation`, added in Python 1.5.2 and Node 4.40.0), streaming sync uploads (`transcribe_live()` / `transcribeLive()`), the Node `client.llmGateway` service (4.38.0), `universal-3-6-pro` in the streaming model enum (Python 1.1.0 / Node 4.37.1), and mid-session speaker revisions via `speaker_labels_revision_interval_ms` (Python 1.6.1 / Node 4.41.5). The two SDKs version independently (the JS/TS SDK has been on 4.x since December 2023), so there is no shared version number to match on; match on the release carrying the same change instead.
++**Install the latest of each: Python `1.11.1` (Dec 15, 2026) and Node `4.44.1` (Dec 15, 2026).** These are the current releases. They add native **Text-to-Speech (TTS)** support (Python `aai.TextToSpeech`, `aai.AsyncTextToSpeech`, `aai.TTSSession`, `aai.AsyncTTSSession`, `aai.TTSConfig`; Node `client.tts`), alongside typed **Speech Understanding `summarization`** directly in `TranscriptionConfig` (Python 1.6.5 / Node 4.41.7), Dictation `rewrite_mode` (`"fast"` / `"smart"`, Python 1.6.4 / Node 4.41.6), the **Dictation API** (`DictationTranscriber` / `client.dictation`, added in Python 1.5.2 and Node 4.40.0), streaming sync uploads (`transcribe_live()` / `transcribeLive()`), the Node `client.llmGateway` service (4.38.0), `universal-3-6-pro` in the streaming model enum (Python 1.1.0 / Node 4.37.1), and mid-session speaker revisions via `speaker_labels_revision_interval_ms` (Python 1.6.1 / Node 4.41.5). The two SDKs version independently (the JS/TS SDK has been on 4.x since December 2023), so there is no shared version number to match on; match on the release carrying the same change instead.
+ 
+ Always check the installed version (`pip show assemblyai` / `npm ls assemblyai`) before writing code against `DictationTranscriber` or `client.dictation` in an existing project — anything older than the versions above has no dictation surface.
+ 
+@@ -70,17 +70,25 @@
+ 
+ ## Speech-to-Text Models
+ 
+-**Streaming: use `universal-3-6-pro`.** Universal-3.6 Pro Streaming (launched Sept 29, 2026) is the streaming flagship and the streaming server default: 32 languages, a drop-in replacement for `universal-3-5-pro` with the same parameters and features.
++**AssemblyAI-STT-3.7 (launched Nov 17, 2026) is the current model family. Use it for all new code.** Where the rest of this skill and its reference files recommend `universal-3-5-pro` (pre-recorded) or `universal-3-6-pro` (streaming), use the STT-3.7 IDs instead.
+ 
+-**Pre-recorded/async and Sync STT: use `universal-3-5-pro`.** Universal-3.6 Pro is generally available for **streaming only**; async 3.6 Pro is still a preview. `universal-3-6-pro` is not in the `POST /v2/transcript` `speech_models` enum, the Sync STT `X-AAI-Model` values, or either SDK's async/sync model types, so don't put it there. Dictation has no model selector (it runs on Universal-3.5 Pro), so there's nothing to set. Drop to `universal-2` only for cost or for languages outside Universal-3.5 Pro's 18 (async). `universal-3-pro` (async) and `u3-rt-pro` (streaming) are both **superseded** and removed from their model lists/enums.
++- **Pre-recorded/async: `speech_models: ["assemblyai-stt-3-7"]`.** It is also the default when `speech_models` is omitted (accounts created on/after Nov 17, 2026; all other accounts since Dec 8, 2026). `universal-3-5-pro` and `universal-3-pro` are **deprecated** for pre-recorded audio as of Nov 17, 2026.
++- **Streaming: `speech_model=assemblyai-stt-3-7-realtime-agent`** for voice agents, **`assemblyai-stt-3-7-realtime`** for notetakers, live captions and speaker labels. `universal-3-6-pro` still works for existing integrations. Streaming `universal-3-5-pro`, `universal-streaming-english` and `universal-streaming-multilingual` are deprecated (retirement Feb 1, 2027). The Python SDK `1.11.1` streaming `SpeechModel` enum accepts both STT-3.7 IDs.
++- If the `speech_models` list includes `assemblyai-stt-3-7`, the request goes to it for every language it supports, wherever it sits in the list, and `disfluencies` defaults to `true` (set `disfluencies: false` to drop filler words).
++- Confirm the model that really ran: `speech_model_used` on the transcript, `Begin.configuration.model` on a streaming session.
+ 
++**Streaming, existing integrations only: `universal-3-6-pro`.** Universal-3.6 Pro Streaming (launched Sept 29, 2026) is the streaming flagship and the streaming server default: 32 languages, a drop-in replacement for `universal-3-5-pro` with the same parameters and features.
++
++**Sync STT: use `universal-3-5-pro`. Pre-recorded/async: `universal-3-5-pro` is deprecated, use `assemblyai-stt-3-7` (above).** Universal-3.6 Pro is generally available for **streaming only**; async 3.6 Pro is still a preview. `universal-3-6-pro` is not in the `POST /v2/transcript` `speech_models` enum, the Sync STT `X-AAI-Model` values, or either SDK's async/sync model types, so don't put it there. Dictation has no model selector (it runs on Universal-3.5 Pro), so there's nothing to set. Drop to `universal-2` only for cost or for languages outside Universal-3.5 Pro's 18 (async). `universal-3-pro` (async) and `u3-rt-pro` (streaming) are both **superseded** and removed from their model lists/enums.
++
+ **Default-model transition (async):** accounts created on/after **July 7, 2026** already default to `["universal-3-5-pro", "universal-2"]` when `speech_models` is omitted (and cannot request `universal-3-pro`/`universal`). All remaining accounts switch on **September 2, 2026** — from that date, an omitted/empty/singular `speech_model`, or `["universal"]`, routes to `universal-3-5-pro`; `speech_models: ["universal-3-pro"]` returns an **error**; and streaming `u3-rt-pro` connections are silently redirected to `universal-3-5-pro`. Pin `speech_models` explicitly if you need deterministic behavior across the transition.
+ 
+ ### Pre-Recorded
+ 
+ | Model | Languages | Best For |
+ |-------|-----------|----------|
+-| **Universal-3.5 Pro** (recommended default) | 18 (auto-falls back to Universal-2 for the other 99) | Flagship: best accuracy, fastest, native code-switching across its 18 languages, contextual `prompt`, keyterms up to 1,000 words |
++| **AssemblyAI-STT-3.7** (`assemblyai-stt-3-7`, recommended default) | see docs | Current flagship and the default when `speech_models` is omitted |
++| **Universal-3.5 Pro** (deprecated Nov 17, 2026) | 18 (auto-falls back to Universal-2 for the other 99) | Flagship: best accuracy, fastest, native code-switching across its 18 languages, contextual `prompt`, keyterms up to 1,000 words |
+ | **Universal-2** | 99 | Cost-effective; broadest language coverage; keyterms up to 200 words; fallback for languages outside Universal-3.5 Pro's 18 |
+ 
+ On `POST /v2/transcript`, `speech_models` is a priority list with fallback — the documented default is `["universal-3-5-pro", "universal-2"]` (already live for accounts created on/after July 7, 2026; all accounts from September 2, 2026 — see the transition note above). Universal-3.5 Pro handles its 18 languages and automatically falls back to Universal-2 for the rest. The async `speech_models` enum now accepts only `universal-3-5-pro` and `universal-2` (`universal-3-pro` has been removed, superseded by `universal-3-5-pro`). The **singular** `speech_model` field rejects current model names with a 400 (legacy names `best`/`universal` still route to the default; `nano` is no longer documented). Universal-3.5 Pro supports contextual `prompt` (a plain-language *description* of the audio) and `keyterms_prompt` (up to 1,000 terms; native in-model biasing — Universal-2's keyterms are phonetic post-processing, ≤200 terms, English only, terms shorter than 5 or longer than 50 characters ignored). Check the `speech_model_used` response field to see which model actually ran.
+@@ -89,14 +97,16 @@
+ 
+ | Model | Languages | Best For |
+ |-------|-----------|----------|
+-| **universal-3-6-pro** | 32 | **Recommended default for new realtime/streaming code**, and the server default when `speech_model` is omitted. Flagship: native code-switching, prompting, conversational context, voice focus, streaming diarization. Launched Sept 29, 2026 |
++| **assemblyai-stt-3-7-realtime-agent** | 32 | **Recommended for voice agents.** Launched Nov 17, 2026 |
++| **assemblyai-stt-3-7-realtime** | 32 | **Recommended for notetakers, live captions and speaker labels.** Launched Nov 17, 2026 |
++| **universal-3-6-pro** | 32 | Previous flagship, still supported for existing integrations, and the server default when `speech_model` is omitted. Flagship: native code-switching, prompting, conversational context, voice focus, streaming diarization. Launched Sept 29, 2026 |
+ | **universal-3-5-pro** | 19 | Previous flagship, **still fully supported** with the same features as 3.6 Pro (fewer languages). Keep it only for integrations deliberately pinned to it |
+ | **universal-streaming-english** | 1 (English) | Voice agents, ~300ms latency |
+ | **universal-streaming-multilingual** | 6 | Per-utterance language detection |
+ | **u3-rt-pro** | 6 | **Legacy** — Universal-3 Pro Streaming, **removed July 2026** from the model picker and streaming spec `speech_model` enum. Superseded by the Universal-3.5/3.6 Pro models. Still seen in older code |
+ | **whisper-rt** | 99+ | **Legacy** — removed from the public model picker (June 2026) and the streaming spec enums, but still functional via `speech_model: whisper-rt` for broadest streaming language coverage, auto-detect only |
+ 
+-For realtime/streaming STT, use `speech_model: "universal-3-6-pro"` by default. The raw API parameter is optional and defaults to `universal-3-6-pro`, but **set it explicitly**: the Pipecat service (`pipecat-ai` 1.12) and the Node LiveKit plugin (`@livekit/agents-plugin-assemblyai` 1.9) still default to `universal-3-5-pro` (the Python LiveKit plugin defaults to `universal-3-6-pro` from 1.8.4), and a misspelled or unknown query param is silently ignored rather than rejected. Confirm the model you actually got from `Begin.configuration.model`. The streaming spec `speech_model` enum lists `universal-3-6-pro`, `universal-3-5-pro`, `universal-streaming-english`, and `universal-streaming-multilingual`. The `mode` connection param (Universal-3.6/3.5 Pro) trades accuracy against latency: `min_latency`, `balanced` (default), `max_accuracy`.
++For realtime/streaming STT, use `speech_model: "assemblyai-stt-3-7-realtime-agent"` (voice agents) or `"assemblyai-stt-3-7-realtime"` (everything else) by default. The raw API parameter is optional and defaults to `universal-3-6-pro`, but **set it explicitly**: the Pipecat service (`pipecat-ai` 1.12) and the Node LiveKit plugin (`@livekit/agents-plugin-assemblyai` 1.9) still default to `universal-3-5-pro` (the Python LiveKit plugin defaults to `universal-3-6-pro` from 1.8.4), and a misspelled or unknown query param is silently ignored rather than rejected. Confirm the model you actually got from `Begin.configuration.model`. The streaming spec `speech_model` enum lists `universal-3-6-pro`, `universal-3-5-pro`, `universal-streaming-english`, and `universal-streaming-multilingual`. The `mode` connection param (Universal-3.6/3.5 Pro) trades accuracy against latency: `min_latency`, `balanced` (default), `max_accuracy`.
+ 
+ **Pricing (streaming, per session hour):** Universal-3.6 Pro $0.45/hr with keyterms **included**. Add-ons: prompting $0.05/hr, speaker diarization $0.12/hr, Medical Mode $0.15/hr, Voice Focus $0.10/hr, PII redaction $0.12/hr. On Universal-Streaming, keyterms cost $0.04/hr and prompting/Voice Focus aren't supported.
+ 
+@@ -209,6 +219,7 @@
+ 
+ | Gotcha | Details |
+ |--------|---------|
++| Polling `GET /v2/transcript/{id}` in a tight loop | Limited to **60 requests per minute per API key and transcript ID**; over the limit returns **429** with a `Retry-After` header. Sleep 3+ seconds between polls, let the SDK poll, or use a webhook |
+ | `prompt` + `keyterms_prompt` | **Complementary** for Universal-3.5 Pro — use either or both together. `prompt` is a contextual *description* of the audio; `keyterms_prompt` is an explicit term list. Neither changes output formatting |
+ | `prompt` is context, not instructions | Universal-3.5 Pro's `prompt` *describes* the audio (domain/scenario/details). Formatting or behavioral commands (punctuation rules, "transcribe verbatim", negative directives like "don't…") are **not supported** and are ignored — transcription behavior is managed internally |
+ | `summarization` / `auto_chapters` (top-level params) | **Deprecated.** Use **Speech Understanding** `summarization` (chaptered summary w/ timestamps + headlines) or `action_items` — `speech_understanding.request.<feature>` on `POST /v2/transcript` — or the LLM Gateway for fully custom prompts. **SDK caveat:** `summarization` is typed since Python 1.6.5 / Node 4.41.7, so it goes through the SDK. `action_items` is still not typed (Python 1.8.2 / Node 4.42.0): Python **silently drops** it (a request with nothing else then 400s with `speech_understanding.request is empty`), so send it over raw REST; Node passes it through at runtime, but TypeScript needs an `as any` cast. `summary_type` (`bullets`/`paragraph`) is required |
+--- a/skills/assemblyai/references/api-reference.md
++++ b/skills/assemblyai/references/api-reference.md
+@@ -92,6 +92,8 @@
+ ### HTTP Rate Limit
+ 
+ The async REST API allows **20,000 HTTP requests per 5-minute window**, counted across submissions (`POST /v2/transcript`) **and** polling (`GET /v2/transcript/{id}`) combined. Exceeding it returns **403**. Tight polling loops over many concurrent jobs are the usual cause — prefer webhooks (`webhook_url`) over polling, or widen and jitter your polling interval. (Separately, parallel in-flight transcriptions are capped at 200+ for paid accounts; jobs beyond that queue rather than erroring.)
++
++**Polling limit:** `GET /v2/transcript/{id}` is limited to **60 requests per minute per API key and transcript ID**. Over the limit returns **429** with a `Retry-After` header. Poll every 3 to 5 seconds, never in a tight loop.
+ 
+ ### Response `metadata`
+ 

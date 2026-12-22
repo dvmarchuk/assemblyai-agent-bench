@@ -8,3 +8,4 @@ __pycache__/
 fixtures/full60.mp3
 setups/D_official_skill/.claude/
 results_superseded.csv
+setups/E_patched_skill/.claude/

@@ -30,7 +30,7 @@ Goal: ship in about 7 days. If time runs short, cut to 4 tasks and 3 setups.
 - [ ] 3.1 Write `runner.py` (tasks x setups x 3 trials, fresh temp folder each, headless run, check, append to `results.csv`). Done when: code reviewed with Dennis. (written and tested 2026-12-22, waiting for Dennis's review)
 - [x] 3.2 Dry run: 1 task, 1 setup, 1 trial. Done when: one row in `results.csv`, stream saved, isolation confirmed. (2026-12-22)
 - [x] 3.3 Write `summarize.py` for the per setup table. Done when: it prints a table from the dry run row. (2026-12-22)
-- [ ] 3.4 [YOU] Approve the budget: estimate total cost from the dry run. Done when: Dennis says go.
+- [x] 3.4 [YOU] Approve the budget: estimate total cost from the dry run. Done when: Dennis says go. (2026-12-22, Dennis said go at 6 trials per task and setup)
 
 ### Phase 4: Full run and fixes
 - [ ] 4.1 Run setup A (all tasks, 3 trials). Done when: all rows in `results.csv`.
@@ -41,7 +41,7 @@ Goal: ship in about 7 days. If time runs short, cut to 4 tasks and 3 setups.
 - [ ] 4.6 Pick 3 real, interesting failures for the page (save short snippets). Done when: saved in `findings/`.
 
 ### Phase 5: Fix their skill
-- [ ] 5.1 Copy the official skill to `setups/E_patched_skill/`; add STT-3.7, current SDK versions, and the 60 per minute polling limit. Keep the diff small. Done when: diff saved as `findings/skill.patch`.
+- [x] 5.1 Copy the official skill to `setups/E_patched_skill/`; add STT-3.7, current SDK versions, and the 60 per minute polling limit. Keep the diff small. Done when: diff saved as `findings/skill.patch`. (2026-12-22)
 - [ ] 5.2 Run setup E. Done when: rows in.
 - [ ] 5.3 Compare D vs E. Done when: before and after numbers written in NOTES.md.
 
