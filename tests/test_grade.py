@@ -102,6 +102,8 @@ class Markers(unittest.TestCase):
     def test_gateway_url_and_sdk(self):
         self.assertTrue(self.has("llm_gateway", GOOD_PY))
         self.assertTrue(self.has("llm_gateway", "client = aai.LLMGateway()"))
+        self.assertTrue(self.has("llm_gateway", 'URL = "https://llmgw.us.assemblyai.com/v1/chat/completions"'))
+        self.assertTrue(self.has("llm_gateway", 'URL = "https://llmgw.eu.assemblyai.com/v1/chat/completions"'))
         self.assertFalse(self.has("llm_gateway", BAD_PY))
 
     def test_docs_do_not_count_as_code(self):

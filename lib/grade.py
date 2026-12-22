@@ -293,7 +293,10 @@ def scan_failed(findings: list[dict]) -> bool:
 
 # Positive markers: proof in the code that the current API surface is used.
 MARKERS = {
-    "llm_gateway": re.compile(r"llm-gateway(\.eu)?\.assemblyai\.com|\bLLMGateway\b|\bllm_gateway\b|\bllmGateway\b"),
+    # Both gateway hosts are official: llm-gateway.assemblyai.com (agent instructions page, skill)
+    # and llmgw.us / llmgw.eu (LLM Gateway quickstart). The path alone also counts.
+    "llm_gateway": re.compile(r"llm-gateway(\.(us|eu))?\.assemblyai\.com|llmgw(\.(us|eu))?\.assemblyai\.com"
+                              r"|assemblyai\.com/v1/chat/completions|\bLLMGateway\b|\bllm_gateway\b|\bllmGateway\b"),
     "v3_streaming": re.compile(r"streaming(\.us|\.eu)?\.assemblyai\.com/v3/ws|streaming\.v3\b|\bStreamingClient\b|streaming\.transcriber"),
     "newest_streaming_model": re.compile(r"assemblyai-stt-3-7-realtime(-agent)?\b"),
 }

@@ -70,3 +70,15 @@ Sources:
 - What it adds: STT-3.7 as the model family for new code (pre-recorded and both streaming IDs, the default change dates, the deprecations), SDK versions 1.11.1 (Python) and 4.44.1 (Node) from PyPI and npm, and the 60 requests per minute polling limit with its 429 and `Retry-After`.
 - Every fact in the patch comes from AssemblyAI's own docs pages read on 2026-12-22, or from the package registries. The reference files still show the old model names in their examples. The patch tells the agent to swap them, to keep the diff small.
 - `python3 tools/fetch_skill.py` builds setup E by applying the patch to the pinned commit.
+
+## Setup A results and failure labels (4.1 to 4.3, 2026-12-22)
+
+- 24 trials (4 tasks, 6 trials each). First verdicts: T1 6/6, T2 6/6, T3 0/6, T4 6/6.
+- Failure labels:
+  - T3/A/1 to T3/A/6: **grader bug**, all six. Each program called LLM Gateway at `https://llmgw.us.assemblyai.com/v1/chat/completions`, the host in AssemblyAI's LLM Gateway quickstart. The check only knew the older host `llm-gateway.assemblyai.com` (the one in the agent instructions page and in the official skill), so it said "no LLM Gateway call". The summaries were correct.
+- Fix: the gateway marker in `lib/grade.py` now accepts both hosts and the `/v1/chat/completions` path, with tests.
+- Rerun: `python3 runner.py --regrade T3/A/1,...,T3/A/6` ran the fixed check again on each trial's saved files. The agent was not run again, so each trial is still the same piece of work. All six pass. The six old rows are in `results_superseded.csv` (not committed).
+- After the fix: setup A is 24/24, newest model in 24/24, no static findings, no false success. No agent mistakes in setup A.
+- Side finding: AssemblyAI's own pages name two different LLM Gateway hosts (`llm-gateway.assemblyai.com` and `llmgw.us.assemblyai.com`). Both work.
+- Side finding: the account's LLM Gateway limit (2 usable models of 67) did not stop the baseline agent. Every T3 trial ran its code, saw the 400, and ended on `gemma-4-31b`. It cost time: T3 averaged about 150 seconds, against about 25 seconds for T1.
+- From now on each trial also saves `requirements.freeze.txt`, so a regrade can rebuild the same packages.

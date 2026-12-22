@@ -4,6 +4,7 @@
   python3 runner.py --setups A                           # all tasks, setup A, 3 trials each
   python3 runner.py --only T2/B/2                        # rerun one trial; its old row moves to results_superseded.csv
   python3 runner.py --smoke C                            # one tiny run that only shows what loaded under setup C
+  python3 runner.py --regrade T3/A/1,T3/A/2              # grader bug fixed: check the same saved files again
 
 One trial:
   1. Fresh temp folder outside the repo. Copy in the setup's files and fixtures/sample.mp3, and make ./.venv.
@@ -254,6 +255,9 @@ def run_trial(task: str, setup: str, trial: int, key: str, budget: float, model:
             result = {"passed": False, "reasons": [f"GRADER ERROR {type(e).__name__}: {e}"], "transcripts": [],
                       "findings": [], "model_used": None, "used_newest_model": False}
         save_work_copy(workdir, run_dir / "work", key)
+        freeze = subprocess.run([str(workdir / ".venv" / "bin" / "pip"), "freeze", "--disable-pip-version-check"],
+                                capture_output=True, text=True)
+        (run_dir / "requirements.freeze.txt").write_text(freeze.stdout)
     finally:
         remove_workdir(workdir)
 
@@ -299,6 +303,64 @@ def run_trial(task: str, setup: str, trial: int, key: str, budget: float, model:
     return row
 
 
+MODULE_TO_PACKAGE = {"multipart": "python-multipart", "dotenv": "python-dotenv", "websocket": "websocket-client",
+                     "yaml": "pyyaml", "aiofiles": "aiofiles"}
+
+
+def packages_for(run_dir: pathlib.Path) -> list[str]:
+    """Packages a saved trial needs: its pip freeze when saved, else the non standard library imports."""
+    freeze = run_dir / "requirements.freeze.txt"
+    if freeze.exists() and freeze.read_text().strip():
+        return [line for line in freeze.read_text().splitlines() if line.strip() and not line.startswith("-e")]
+    import re
+    mods = set()
+    for p in (run_dir / "work").rglob("*.py"):
+        mods |= set(re.findall(r"^\s*(?:import|from)\s+([A-Za-z_][A-Za-z0-9_]*)", p.read_text(errors="replace"), re.M))
+    local = {p.stem for p in (run_dir / "work").rglob("*.py")}
+    pkgs = sorted(MODULE_TO_PACKAGE.get(m, m) for m in mods if m not in sys.stdlib_module_names and m not in local)
+    if "fastapi" in pkgs:
+        pkgs += ["uvicorn", "python-multipart"]
+    return pkgs
+
+
+def regrade(task: str, setup: str, trial: int, key: str) -> dict:
+    """Run the task's check again on a trial's saved files. The agent is not run again.
+
+    For grader bugs: the agent's work stays the same, only the verdict is redone.
+    The old row moves to results_superseded.csv, and the new row keeps the agent's cost, time and turns.
+    """
+    run_dir = ROOT / "runs" / task / setup / str(trial)
+    old = next(r for r in read_rows() if (r["task"], r["setup"], r["trial"]) == (task, setup, str(trial)))
+    workdir = pathlib.Path(tempfile.mkdtemp(prefix="aaibench-")).resolve()
+    try:
+        shutil.copytree(run_dir / "work", workdir, dirs_exist_ok=True)
+        shutil.copy(ROOT / "fixtures" / "sample.mp3", workdir / "sample.mp3")
+        subprocess.run([sys.executable, "-m", "venv", str(workdir / ".venv")], check=True)
+        pkgs = packages_for(run_dir)
+        if pkgs:
+            subprocess.run([str(workdir / ".venv" / "bin" / "pip"), "install", "-q", "--disable-pip-version-check", *pkgs],
+                           check=True)
+        result = load_check(task)(workdir, key)
+    finally:
+        remove_workdir(workdir)
+    reasons = list(result["reasons"])
+    if old["result_subtype"] != "success":
+        reasons.insert(0, f"agent run ended with {old['result_subtype']}")
+    row = dict(old)
+    row.update({
+        "timestamp": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "passed": int(bool(result["passed"])),
+        "reasons": " | ".join(r.replace("\n", " ")[:200] for r in reasons),
+        "model_used": result.get("model_used") or "",
+        "used_newest_model": int(bool(result.get("used_newest_model"))),
+        "false_success": int(old["claimed_success"] == "1" and not result["passed"]),
+    })
+    (run_dir / f"check.regrade-{int(time.time())}.json").write_text(json.dumps(
+        {"row": row, "check": result, "packages": pkgs}, indent=2))
+    record(row)
+    return row
+
+
 def smoke(setup: str, budget: float, model: str) -> int:
     """One tiny run in a setup's folder. Prints what loaded, so setups can be checked by hand."""
     workdir = make_workdir(setup)
@@ -325,7 +387,17 @@ def main() -> int:
     ap.add_argument("--model", default=DEFAULT_MODEL)
     ap.add_argument("--timeout", type=int, default=900, help="seconds per headless run")
     ap.add_argument("--smoke", help="setup letter: one tiny run that prints what loaded")
+    ap.add_argument("--regrade", help="comma separated TASK/SETUP/TRIAL list: run the check again on saved files, "
+                                      "without running the agent again (for grader bugs)")
     a = ap.parse_args()
+
+    if a.regrade:
+        key = grade.load_key()
+        for item in a.regrade.split(","):
+            task, setup, trial = item.split("/")
+            row = regrade(task, setup, int(trial), key)
+            print(f"regraded {item}: passed={row['passed']} model={row['model_used']} reasons={row['reasons'][:200]}", flush=True)
+        return 0
 
     if a.smoke:
         return smoke(a.smoke, min(a.budget, 0.25), a.model)

@@ -33,9 +33,9 @@ Goal: ship in about 7 days. If time runs short, cut to 4 tasks and 3 setups.
 - [x] 3.4 [YOU] Approve the budget: estimate total cost from the dry run. Done when: Dennis says go. (2026-12-22, Dennis said go at 6 trials per task and setup)
 
 ### Phase 4: Full run and fixes
-- [ ] 4.1 Run setup A (all tasks, 3 trials). Done when: all rows in `results.csv`.
-- [ ] 4.2 Read every failure; label each as real agent mistake or grader bug in NOTES.md. Done when: every failure labeled.
-- [ ] 4.3 Fix grader bugs and rerun affected trials. Done when: no known grader bugs left.
+- [x] 4.1 Run setup A (all tasks, 3 trials). Done when: all rows in `results.csv`. (2026-12-22)
+- [x] 4.2 Read every failure; label each as real agent mistake or grader bug in NOTES.md. Done when: every failure labeled. (2026-12-22)
+- [x] 4.3 Fix grader bugs and rerun affected trials. Done when: no known grader bugs left. (2026-12-22)
 - [ ] 4.4 Run setups B, C, D. Done when: all rows in.
 - [ ] 4.5 Repeat 4.2 and 4.3 for B, C, D. Done when: every failure labeled, graders fixed.
 - [ ] 4.6 Pick 3 real, interesting failures for the page (save short snippets). Done when: saved in `findings/`.
