@@ -50,7 +50,7 @@ Goal: ship in about 7 days. If time runs short, cut to 4 tasks and 3 setups.
 - [x] 6.2 Build the results page for marchuk.xyz: headline, results table, 3 failure examples, the skill fix before and after, method, limits, "independent" label. Done when: page renders and Dennis approves. (approved by Dennis 2026-12-22)
 - [x] 6.3 Write the repo README (what, how to run, results link). Done when: README done. (2026-12-22)
 - [x] 6.4 Scrub: search the whole repo and runs for the key and any secrets. Done when: search finds nothing. (2026-12-22)
-- [ ] 6.5 [YOU] Deploy the page and make the repo public. Done when: both links open in a private browser window.
+- [x] 6.5 [YOU] Deploy the page and make the repo public. Done when: both links open in a private browser window. (2026-12-22, done by Claude on Dennis's yes: page at https://marchuk.xyz/writing/assemblyai-agent-bench/, repo was already public, both open without sign-in)
 - [ ] 6.6 [YOU] Rotate the AssemblyAI key. Done when: old key revoked.
 
 ### Phase 7: Get noticed
