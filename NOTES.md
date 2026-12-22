@@ -42,3 +42,18 @@ Sources:
 
 - `GET https://llm-gateway.assemblyai.com/v1/models` lists 67 models. This free account can use only 2 of them: `gemma-4-31b` and `qwen3.5-4b-32k-fast`. Every other model, including the docs example `claude-sonnet-4-6`, returns 400 "Your account does not have access to this LLM Gateway model".
 - Effect on T3: an agent that copies the docs example gets a 400 when it runs its code. It passes only when it tests its code and switches to a model the account can use. This is an account limit, not an AssemblyAI knowledge gap. Open question for Dennis: add billing to the account so the common models work, or keep the limit and report it.
+
+## Setups (Phase 2, 2026-12-22)
+
+- A baseline: empty folder. B docs pin: one line in `CLAUDE.md`. C docs MCP: `.mcp.json` with `https://www.assemblyai.com/docs/mcp`. D official skill: project skill at `.claude/skills/assemblyai/`.
+- Official skill commit for setup D: `b28da866f25ff29aec075ec98676e8cffcb3fc23` (Dec 14, 2026). Their repo has no license file, so the skill's files are not committed here. `python3 tools/fetch_skill.py` installs them at that commit.
+- Checked by hand with `python3 runner.py --smoke <letter>`: A loads nothing extra, B's `CLAUDE.md` line reaches the agent, C shows `assemblyai-docs` as connected, D lists the `assemblyai` skill.
+
+## Runner and isolation (Phase 3, 2026-12-22)
+
+- Each trial runs in a fresh temp folder outside the repo, with a scrubbed environment (no `CLAUDE_*`, `ANTHROPIC_*` or `MCP_*` variables), `--setting-sources project` and `--strict-mcp-config`. A separate `CLAUDE_CONFIG_DIR` was not needed, and it would have needed a new sign-in.
+- Checked on the dry run's `system/init` event: no personal skills, no plugins except the built in ones, no MCP servers, and the agent could not quote any personal `CLAUDE.md`.
+- Agent model is pinned to `claude-sonnet-5-6`. Allowed tools are the same in every setup: Read, Write, Edit, Bash, Glob, Grep, WebFetch, WebSearch, Skill, Task, and the docs MCP server's tools. So every setup can reach the web through Bash. The setups differ only in what they put in front of the agent.
+- The key is redacted from every saved stream and file copy. `results.csv` is committed. `runs/` is not.
+- Dry run (T1, setup A, 1 trial): passed, `assemblyai-stt-3-7` really ran, 6 turns, 26 seconds, $0.10 at list price, 119k input tokens (mostly cache reads), 2.2k output tokens. The baseline agent found STT-3.7 by itself: it read `llms.txt` and the migration guide with curl.
+- Usage estimate for the full run (4 tasks, setups A to E). The dry run is the cheapest case, so expect 2 to 3 times its cost on average: about $12 to $18 for 60 trials (3 per task and setup) and $24 to $36 for 120 trials (6 per task and setup). Hard cap from `--max-budget-usd 1`: $60 and $120. Wall time about 2 to 3 hours and 4 to 6 hours, one trial at a time.

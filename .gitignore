@@ -6,3 +6,5 @@ __pycache__/
 .venv/
 .DS_Store
 fixtures/full60.mp3
+setups/D_official_skill/.claude/
+results_superseded.csv

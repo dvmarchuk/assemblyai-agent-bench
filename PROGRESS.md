@@ -21,15 +21,15 @@ Goal: ship in about 7 days. If time runs short, cut to 4 tasks and 3 setups.
 - [x] 1.7 Commit. Done when: reference solutions live in `reference/` and never get copied into runs. (2026-12-22)
 
 ### Phase 2: The setups
-- [ ] 2.1 `setups/A_baseline/`: empty. Done when: folder exists.
-- [ ] 2.2 `setups/B_docs_pin/CLAUDE.md`: one line telling the agent to read https://www.assemblyai.com/docs/agent-instructions.md before writing AssemblyAI code. Done when: file exists.
-- [ ] 2.3 `setups/C_docs_mcp/.mcp.json`: their docs MCP server, URL taken from their coding agents docs page. Done when: a single manual run shows it loaded in `system/init`.
-- [ ] 2.4 `setups/D_official_skill/`: their skill installed inside the folder; record the commit hash in NOTES.md. Done when: a single manual run shows the skill listed.
+- [x] 2.1 `setups/A_baseline/`: empty. Done when: folder exists. (2026-12-22)
+- [x] 2.2 `setups/B_docs_pin/CLAUDE.md`: one line telling the agent to read https://www.assemblyai.com/docs/agent-instructions.md before writing AssemblyAI code. Done when: file exists. (2026-12-22)
+- [x] 2.3 `setups/C_docs_mcp/.mcp.json`: their docs MCP server, URL taken from their coding agents docs page. Done when: a single manual run shows it loaded in `system/init`. (2026-12-22)
+- [x] 2.4 `setups/D_official_skill/`: their skill installed inside the folder; record the commit hash in NOTES.md. Done when: a single manual run shows the skill listed. (2026-12-22)
 
 ### Phase 3: The runner
-- [ ] 3.1 Write `runner.py` (tasks x setups x 3 trials, fresh temp folder each, headless run, check, append to `results.csv`). Done when: code reviewed with Dennis.
-- [ ] 3.2 Dry run: 1 task, 1 setup, 1 trial. Done when: one row in `results.csv`, stream saved, isolation confirmed.
-- [ ] 3.3 Write `summarize.py` for the per setup table. Done when: it prints a table from the dry run row.
+- [ ] 3.1 Write `runner.py` (tasks x setups x 3 trials, fresh temp folder each, headless run, check, append to `results.csv`). Done when: code reviewed with Dennis. (written and tested 2026-12-22, waiting for Dennis's review)
+- [x] 3.2 Dry run: 1 task, 1 setup, 1 trial. Done when: one row in `results.csv`, stream saved, isolation confirmed. (2026-12-22)
+- [x] 3.3 Write `summarize.py` for the per setup table. Done when: it prints a table from the dry run row. (2026-12-22)
 - [ ] 3.4 [YOU] Approve the budget: estimate total cost from the dry run. Done when: Dennis says go.
 
 ### Phase 4: Full run and fixes

@@ -1,0 +1,2 @@
+timestamp,task,setup,trial,passed,reasons,model_used,used_newest_model,claimed_success,false_success,skill_listed,skill_used,mcp_loaded,mcp_used,docs_pin_read,agent_test_transcripts,cost_usd,duration_s,turns,agent_model,result_subtype,input_tokens,output_tokens,cache_read_tokens,cache_write_tokens,run_dir
+2026-12-22T16:32:18Z,T1,A,1,1,,assemblyai-stt-3-7,1,1,0,0,0,0,0,0,1,0.1029472,26.3,6,claude-sonnet-5-6,success,10,2171,100892,17782,runs/T1/A/1
