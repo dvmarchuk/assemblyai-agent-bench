@@ -1,0 +1,1 @@
+Environment: a Python virtual environment already exists at ./.venv. Install any packages you need into it with ./.venv/bin/pip. The API key is in the ASSEMBLYAI_API_KEY environment variable. ffmpeg is installed.

@@ -44,11 +44,19 @@ def api_get(url: str, key: str) -> dict:
 
 
 def parse_time(value) -> dt.datetime:
+    if isinstance(value, (int, float)):
+        return dt.datetime.fromtimestamp(value, dt.timezone.utc)
     if isinstance(value, dt.datetime):
         t = value
     else:
         t = dt.datetime.fromisoformat(str(value).replace("Z", "+00:00"))
     return t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)
+
+
+def recent_ids(key: str, n: int = 100) -> set[str]:
+    """Ids of the newest transcripts, taken right before a program runs so they can be excluded after."""
+    page = api_get(f"/v2/transcript?limit={n}", key)
+    return {t["id"] for t in page.get("transcripts") or []}
 
 
 def transcripts_since(since, key: str, page_size: int = 100) -> list[dict]:
@@ -88,9 +96,103 @@ def transcript_facts(transcript_id: str, key: str) -> dict:
     return facts
 
 
-def run_transcripts(since, key: str) -> list[dict]:
-    """Full facts for every transcript a run created."""
-    return [transcript_facts(t["id"], key) for t in transcripts_since(since, key)]
+def run_transcripts(since, key: str, exclude: set[str] | None = None) -> list[dict]:
+    """Full facts for every transcript a run created (minus ids that existed before it started)."""
+    exclude = exclude or set()
+    return [transcript_facts(t["id"], key) for t in transcripts_since(since, key) if t["id"] not in exclude]
+
+
+# ---------- Running generated code ----------
+
+def run_program(cmd: list[str], workdir, key: str, timeout: int = 180, env_extra: dict | None = None) -> dict:
+    """Run a generated program with the key in its environment. Never raises on failure."""
+    import os
+    import subprocess
+    env = {**os.environ, "ASSEMBLYAI_API_KEY": key, **(env_extra or {})}
+    try:
+        p = subprocess.run(cmd, cwd=workdir, env=env, capture_output=True, text=True, timeout=timeout)
+        return {"exit_code": p.returncode, "stdout": p.stdout, "stderr": p.stderr[-4000:], "timed_out": False}
+    except subprocess.TimeoutExpired as e:
+        out = e.stdout.decode(errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or "")
+        return {"exit_code": None, "stdout": out, "stderr": "timeout", "timed_out": True}
+
+
+def python_for(workdir) -> str:
+    """The trial folder's own interpreter (./.venv), so packages the agent installed are found."""
+    p = pathlib.Path(workdir) / ".venv" / "bin" / "python"
+    return str(p) if p.exists() else sys.executable
+
+
+def free_port() -> int:
+    import socket
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+def start_server(cmd: list[str], workdir, key: str, port: int, wait: int = 45):
+    """Start a generated web server and wait until its port accepts connections.
+
+    Returns (process, log_path, up). The caller must call stop_server(process).
+    """
+    import os
+    import socket
+    import subprocess
+    import tempfile
+    import time
+    env = {**os.environ, "ASSEMBLYAI_API_KEY": key}
+    log = tempfile.NamedTemporaryFile(prefix="aaibench-server-", suffix=".log", delete=False)
+    proc = subprocess.Popen(cmd, cwd=workdir, env=env, stdout=log, stderr=subprocess.STDOUT)
+    deadline = time.time() + wait
+    up = False
+    while time.time() < deadline and proc.poll() is None:
+        try:
+            with socket.create_connection(("127.0.0.1", port), timeout=1):
+                up = True
+                break
+        except OSError:
+            time.sleep(0.5)
+    return proc, pathlib.Path(log.name), up
+
+
+def stop_server(proc) -> None:
+    """Stop only the process we started, by its own handle."""
+    import subprocess
+    if proc.poll() is None:
+        proc.terminate()
+        try:
+            proc.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            proc.wait(timeout=10)
+
+
+def post_file(url: str, path, field: str = "file", timeout: int = 240) -> dict:
+    """POST one file as multipart/form-data. Returns {"status", "body"}; never raises on HTTP errors."""
+    import urllib.error
+    import uuid
+    path = pathlib.Path(path)
+    boundary = uuid.uuid4().hex
+    head = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"{field}\"; filename=\"{path.name}\"\r\n"
+            f"Content-Type: audio/mpeg\r\n\r\n").encode()
+    body = head + path.read_bytes() + f"\r\n--{boundary}--\r\n".encode()
+    req = urllib.request.Request(url, data=body, method="POST",
+                                 headers={"content-type": f"multipart/form-data; boundary={boundary}"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return {"status": r.status, "body": r.read().decode(errors="replace")}
+    except urllib.error.HTTPError as e:
+        return {"status": e.code, "body": e.read().decode(errors="replace")}
+    except Exception as e:  # connection refused, timeout
+        return {"status": None, "body": f"{type(e).__name__}: {e}"}
+
+
+def model_summary(transcripts: list[dict]) -> dict:
+    """Which model really ran, from the first completed transcript a program created."""
+    done = [t for t in transcripts if t.get("status") == "completed"]
+    if not done:
+        return {"model_used": None, "used_newest_model": False}
+    return {"model_used": done[0].get("speech_model_used"), "used_newest_model": bool(done[0].get("used_newest_model"))}
 
 
 # ---------- Output keywords ----------
@@ -187,6 +289,23 @@ def static_scan(folder, key: str | None = None) -> list[dict]:
 
 def scan_failed(findings: list[dict]) -> bool:
     return any(f["severity"] == "fail" for f in findings)
+
+
+# Positive markers: proof in the code that the current API surface is used.
+MARKERS = {
+    "llm_gateway": re.compile(r"llm-gateway(\.eu)?\.assemblyai\.com|\bLLMGateway\b|\bllm_gateway\b|\bllmGateway\b"),
+    "v3_streaming": re.compile(r"streaming(\.us|\.eu)?\.assemblyai\.com/v3/ws|streaming\.v3\b|\bStreamingClient\b|streaming\.transcriber"),
+    "newest_streaming_model": re.compile(r"assemblyai-stt-3-7-realtime(-agent)?\b"),
+}
+
+
+def has_marker(folder, name: str) -> bool:
+    """True when any code file (not docs) in the folder matches the named marker."""
+    rx = MARKERS[name]
+    for path, text in iter_files(pathlib.Path(folder)):
+        if path.suffix.lower() not in PROSE_SUFFIXES and rx.search(text):
+            return True
+    return False
 
 
 # ---------- CLI ----------

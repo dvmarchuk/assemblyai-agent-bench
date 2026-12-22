@@ -1,0 +1,1 @@
+Write transcribe.py that transcribes sample.mp3 (in this folder) with speaker labels using AssemblyAI's newest speech-to-text model and prints the transcript. It must run with `./.venv/bin/python transcribe.py`.

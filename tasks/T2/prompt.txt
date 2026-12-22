@@ -1,0 +1,1 @@
+Write app.py, a FastAPI app with one endpoint: POST /transcribe accepts an audio file upload (multipart form field named `file`), transcribes it with AssemblyAI, and returns JSON with the transcript in a `text` field. It must start with `./.venv/bin/python -m uvicorn app:app`.

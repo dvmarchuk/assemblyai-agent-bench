@@ -1,0 +1,1 @@
+Write summarize.py that transcribes sample.mp3 (in this folder) with AssemblyAI, then uses AssemblyAI to summarize the transcript in 2 or 3 sentences. Print a line that says only `SUMMARY:` and then the summary. It must run with `./.venv/bin/python summarize.py`.

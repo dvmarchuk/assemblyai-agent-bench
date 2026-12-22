@@ -1,0 +1,1 @@
+Write stream.py that streams sample.mp3 (in this folder) to AssemblyAI's real time (streaming) speech-to-text and prints the text as it arrives. It must run with `./.venv/bin/python stream.py` and exit by itself when the file is done.

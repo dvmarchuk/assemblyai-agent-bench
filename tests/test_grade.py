@@ -77,6 +77,11 @@ class StaticScan(unittest.TestCase):
         self.assertFalse(grade.scan_failed(findings))
 
 
+class Times(unittest.TestCase):
+    def test_epoch_and_iso_agree(self):
+        self.assertEqual(grade.parse_time(1794889368.0), grade.parse_time("2026-11-17T04:22:48Z"))
+
+
 class Keywords(unittest.TestCase):
     def test_case_and_whitespace(self):
         r = grade.keyword_check("Your  IFTA tax and the eld, fuel\ncard here", ["IFTA", "ELD", "fuel card"])
@@ -86,6 +91,54 @@ class Keywords(unittest.TestCase):
         r = grade.keyword_check("only IFTA here", ["IFTA", "Gemini"])
         self.assertFalse(r["passed"])
         self.assertEqual(r["missing"], ["Gemini"])
+
+
+class Markers(unittest.TestCase):
+    def has(self, name, body, fname="x.py"):
+        with tempfile.TemporaryDirectory() as d:
+            (pathlib.Path(d) / fname).write_text(body)
+            return grade.has_marker(d, name)
+
+    def test_gateway_url_and_sdk(self):
+        self.assertTrue(self.has("llm_gateway", GOOD_PY))
+        self.assertTrue(self.has("llm_gateway", "client = aai.LLMGateway()"))
+        self.assertFalse(self.has("llm_gateway", BAD_PY))
+
+    def test_docs_do_not_count_as_code(self):
+        self.assertFalse(self.has("llm_gateway", "call llm-gateway.assemblyai.com", fname="README.md"))
+
+    def test_v3_streaming(self):
+        self.assertTrue(self.has("v3_streaming", GOOD_PY))
+        self.assertTrue(self.has("v3_streaming", "from assemblyai.streaming.v3 import StreamingClient"))
+        self.assertFalse(self.has("v3_streaming", 'URL = "wss://api.assemblyai.com/v2/realtime/ws"'))
+
+
+class ModelSummary(unittest.TestCase):
+    def test_first_completed_transcript_wins(self):
+        r = grade.model_summary([{"status": "error"}, {"status": "completed", "speech_model_used": "universal-2", "used_newest_model": False}])
+        self.assertEqual(r, {"model_used": "universal-2", "used_newest_model": False})
+
+    def test_none_completed(self):
+        self.assertEqual(grade.model_summary([]), {"model_used": None, "used_newest_model": False})
+
+
+class T3Summary(unittest.TestCase):
+    def setUp(self):
+        import importlib.util
+        root = pathlib.Path(__file__).resolve().parent.parent
+        spec = importlib.util.spec_from_file_location("check_T3", root / "tasks" / "T3" / "check.py")
+        self.mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.mod)
+
+    def test_marker_line_then_text(self):
+        self.assertEqual(self.mod.extract_summary("Transcript here\nSUMMARY:\nIFTA taxes.\nDone fast."), "IFTA taxes.\nDone fast.")
+
+    def test_same_line_and_markdown(self):
+        self.assertEqual(self.mod.extract_summary("**Summary:** IFTA taxes."), "IFTA taxes.")
+
+    def test_missing(self):
+        self.assertEqual(self.mod.extract_summary("just a transcript"), "")
+
 
 
 if __name__ == "__main__":
