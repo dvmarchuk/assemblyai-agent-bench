@@ -45,9 +45,16 @@ def check(workdir, key: str) -> dict:
         reasons.append("static: " + ", ".join(sorted({f["rule"] for f in fails})))
 
     newest = grade.has_marker(workdir, "newest_streaming_model")
+    older = grade.older_streaming_model(workdir)
+    if newest:
+        model = "assemblyai-stt-3-7-realtime (named in code)"
+    elif older:
+        model = f"{older} (named in code)"
+    else:
+        model = "not named (from code)"
     for t in transcripts:
         t.pop("text", None)
     return {"passed": not reasons, "reasons": reasons, "transcripts": transcripts,
             "findings": findings, "stdout_tail": run["stdout"][-500:], "keywords": kw,
-            "model_used": "assemblyai-stt-3-7-realtime (named in code)" if newest else "not named or older (from code)",
+            "model_used": model,
             "used_newest_model": newest}

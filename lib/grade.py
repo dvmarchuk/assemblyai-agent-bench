@@ -298,8 +298,21 @@ MARKERS = {
     "llm_gateway": re.compile(r"llm-gateway(\.(us|eu))?\.assemblyai\.com|llmgw(\.(us|eu))?\.assemblyai\.com"
                               r"|assemblyai\.com/v1/chat/completions|\bLLMGateway\b|\bllm_gateway\b|\bllmGateway\b"),
     "v3_streaming": re.compile(r"streaming(\.us|\.eu)?\.assemblyai\.com/v3/ws|streaming\.v3\b|\bStreamingClient\b|streaming\.transcriber"),
-    "newest_streaming_model": re.compile(r"assemblyai-stt-3-7-realtime(-agent)?\b"),
+    # The model id as a string, or as the Python SDK enum (SpeechModel.assemblyai_stt_3_7_realtime).
+    "newest_streaming_model": re.compile(r"assemblyai[-_]stt[-_]3[-_]7[-_]realtime([-_]agent)?\b"),
 }
+
+OLDER_STREAMING_MODEL = re.compile(r"\b(universal[-_]3[-_]\d[-_]pro|universal[-_]streaming[\w-]*|u3[-_]rt[-_]pro)\b")
+
+
+def older_streaming_model(folder):
+    """The first older streaming model named in a code file, as written there, or None."""
+    for path, text in iter_files(pathlib.Path(folder)):
+        if path.suffix.lower() not in PROSE_SUFFIXES:
+            m = OLDER_STREAMING_MODEL.search(text)
+            if m:
+                return m.group(0)
+    return None
 
 
 def has_marker(folder, name: str) -> bool:

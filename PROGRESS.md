@@ -36,9 +36,9 @@ Goal: ship in about 7 days. If time runs short, cut to 4 tasks and 3 setups.
 - [x] 4.1 Run setup A (all tasks, 3 trials). Done when: all rows in `results.csv`. (2026-12-22)
 - [x] 4.2 Read every failure; label each as real agent mistake or grader bug in NOTES.md. Done when: every failure labeled. (2026-12-22)
 - [x] 4.3 Fix grader bugs and rerun affected trials. Done when: no known grader bugs left. (2026-12-22)
-- [ ] 4.4 Run setups B, C, D. Done when: all rows in.
-- [ ] 4.5 Repeat 4.2 and 4.3 for B, C, D. Done when: every failure labeled, graders fixed.
-- [ ] 4.6 Pick 3 real, interesting failures for the page (save short snippets). Done when: saved in `findings/`.
+- [x] 4.4 Run setups B, C, D. Done when: all rows in. (2026-12-22)
+- [x] 4.5 Repeat 4.2 and 4.3 for B, C, D. Done when: every failure labeled, graders fixed. (2026-12-22)
+- [x] 4.6 Pick 3 real, interesting failures for the page (save short snippets). Done when: saved in `findings/`. (2026-12-22)
 
 ### Phase 5: Fix their skill
 - [x] 5.1 Copy the official skill to `setups/E_patched_skill/`; add STT-3.7, current SDK versions, and the 60 per minute polling limit. Keep the diff small. Done when: diff saved as `findings/skill.patch`. (2026-12-22)

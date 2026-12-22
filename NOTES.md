@@ -82,3 +82,28 @@ Sources:
 - Side finding: AssemblyAI's own pages name two different LLM Gateway hosts (`llm-gateway.assemblyai.com` and `llmgw.us.assemblyai.com`). Both work.
 - Side finding: the account's LLM Gateway limit (2 usable models of 67) did not stop the baseline agent. Every T3 trial ran its code, saw the 400, and ended on `gemma-4-31b`. It cost time: T3 averaged about 150 seconds, against about 25 seconds for T1.
 - From now on each trial also saves `requirements.freeze.txt`, so a regrade can rebuild the same packages.
+
+## Setups B, C, D results and labels (4.4 to 4.6, 2026-12-22)
+
+- 72 trials (3 setups, 4 tasks, 6 trials each). Cost $11.43 at list price. Every trial passed its check: B 24/24, C 24/24, D 24/24. No false success. The key was not seen in any saved stream.
+- Failure labels: there is no failed trial to label. I still read the passes for wrong verdicts and found one grader bug in a recorded field (not in pass or fail):
+  - T4/B/1, 2, 4, 5, 6 and T4/D/2: **grader bug**. The code named the newest streaming model through the Python SDK enum (`SpeechModel.assemblyai_stt_3_7_realtime`). The check only knew the string form `assemblyai-stt-3-7-realtime`, so it recorded "not named or older". The "newest model" column for B read 19/24 when the true number is 24/24.
+- Fix: the marker in `lib/grade.py` accepts the enum form, and the T4 check now records the older model's name when the code names one. Tests added (the enum test failed before the fix).
+- Rerun: `python3 runner.py --regrade` on those six trials and on the other five T4/D trials (so their rows show the model name). Same saved files, agent not run again. All eleven still pass.
+- The Speech Understanding path of the T3 check is now proven on real trials: T3/C/1 and T3/D/2, 3, 5 used it, and the check found the summary in the API's own transcript record.
+- Final numbers for A to D (96 trials, $14.21 in total):
+
+| setup | pass | newest model | avg time | avg cost |
+|---|---|---|---|---|
+| A baseline | 24/24 | 24/24 | 83s | $0.12 |
+| B docs pin | 24/24 | 24/24 | 62s | $0.14 |
+| C docs MCP | 24/24 | 24/24 | 49s | $0.15 |
+| D official skill | 24/24 | 7/24 | 49s | $0.18 |
+
+- Main result: pass rate does not separate the setups. The model does. With the official skill the agent used an older model in 17 of 24 trials: `universal-3-5-pro` in all 12 T2 and T3 trials (from the API's record) and `universal-3-6-pro` in 5 of 6 T4 trials (from the code). The 7 newest-model trials in D are the 6 T1 trials, where the prompt asks for the newest model, and T4/D/2.
+- Why: in D the agent made no web lookup in any T2 or T3 trial, and in only 1 of 6 T4 trials. It trusted the skill. In T1 the prompt says "newest model", and all 6 agents checked the live docs after they loaded the skill.
+- Aid use: B read the pinned page in 24/24, C called the docs MCP server in 24/24, D loaded the skill in 24/24.
+- Static scan: no hardcoded key, no LeMUR, no v2 realtime, no `word_boost`, no tight polling in any of the 96 trials. The only finding is the warning "pinned old model" in the 12 D trials above.
+- LLM Gateway: all 24 T3 trials (A to D) got the 400 "account does not have access to this LLM Gateway model" at least once, 2 times on average. 20 ended on the gateway with `gemma-4-31b` (17) or `qwen3.5-4b-32k-fast` (3). 4 ended on Speech Understanding.
+- 4.6: there are no failed trials, so `findings/` holds the three most useful things the runs showed instead: `01_skill_gives_older_prerecorded_model.md`, `02_skill_gives_older_streaming_model.md`, `03_llm_gateway_model_access.md`. Each has the count, a short code snippet, and a command to check it.
+- Limit to state on the page: these four tasks are too easy to separate the setups on pass rate. A baseline agent with web access passes all of them.

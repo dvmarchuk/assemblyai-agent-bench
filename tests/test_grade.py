@@ -114,6 +114,20 @@ class Markers(unittest.TestCase):
         self.assertTrue(self.has("v3_streaming", "from assemblyai.streaming.v3 import StreamingClient"))
         self.assertFalse(self.has("v3_streaming", 'URL = "wss://api.assemblyai.com/v2/realtime/ws"'))
 
+    def test_newest_streaming_model_as_string_and_sdk_enum(self):
+        self.assertTrue(self.has("newest_streaming_model", 'MODEL = "assemblyai-stt-3-7-realtime"'))
+        self.assertTrue(self.has("newest_streaming_model", "speech_model=SpeechModel.assemblyai_stt_3_7_realtime,"))
+        self.assertTrue(self.has("newest_streaming_model", "speech_model=SpeechModel.assemblyai_stt_3_7_realtime_agent,"))
+        self.assertFalse(self.has("newest_streaming_model", 'RealTimeParameters(speech_model="universal-3-6-pro")'))
+
+    def test_older_streaming_model_is_named(self):
+        with tempfile.TemporaryDirectory() as d:
+            (pathlib.Path(d) / "stream.py").write_text('RealTimeParameters(speech_model="universal-3-6-pro")')
+            self.assertEqual(grade.older_streaming_model(d), "universal-3-6-pro")
+        with tempfile.TemporaryDirectory() as d:
+            (pathlib.Path(d) / "stream.py").write_text("speech_model=SpeechModel.assemblyai_stt_3_7_realtime")
+            self.assertIsNone(grade.older_streaming_model(d))
+
 
 class ModelSummary(unittest.TestCase):
     def test_first_completed_transcript_wins(self):
